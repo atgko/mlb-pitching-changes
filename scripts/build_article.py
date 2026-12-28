@@ -26,6 +26,7 @@ SRC = SITE / "src"
 ADDRESS = "https://www.athavan.gg/bullpen"  # the bare domain redirects here
 # Shown in the byline. Set to None and the page says "in progress" and hides from search engines.
 PUBLISHED = "December 28, 2026"
+PHOTO_PAGE = "https://commons.wikimedia.org/wiki/File:Chad_Green_and_club.png"
 CHARTS = {name.split("-")[1]: name for name in WORDS}
 INTERACTIVES = {"2": "guess-gap", "3": "champions", "4": "replay"}
 # Chart 5 has no marker in the article, so it follows the paragraph that starts this way.
@@ -169,7 +170,7 @@ def page(article: str, data: dict) -> str:
 <meta property="og:image" content="{ADDRESS}/charts/share.png" />
 <meta property="og:image:width" content="{article_charts.SHARE[0]}" />
 <meta property="og:image:height" content="{article_charts.SHARE[1]}" />
-<meta property="og:image:alt" content="{name}" />
+<meta property="og:image:alt" content="{escape(article_charts.SHARE_ALT)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
 {fonts()}
@@ -190,6 +191,7 @@ def page(article: str, data: dict) -> str:
 <a href="/">Portfolio</a><a href="https://github.com/atgko">GitHub</a>
 <a href="https://www.linkedin.com/in/athavan-elangko">LinkedIn</a>
 </nav>
+<p class="credit">Link preview photo: <a href="{PHOTO_PAGE}">“Chad Green and club”</a> by Johnmaxmena2, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.</p>
 </footer>
 <script type="application/json" id="article-data">{page_data(data)}</script>
 <script>

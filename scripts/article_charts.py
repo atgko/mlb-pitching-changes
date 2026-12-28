@@ -6,6 +6,7 @@ The information used here was obtained free of charge from and is copyrighted by
 Interested parties may contact Retrosheet at "www.retrosheet.org".
 """
 
+import base64
 import subprocess
 import tempfile
 import textwrap
@@ -13,7 +14,6 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from html import escape
-from itertools import pairwise
 from pathlib import Path
 
 from article_text import NOTICE, SOURCE, WORDS, Words, group, ordinal, points, span, turn_words
@@ -23,7 +23,12 @@ from league_chart import CHROME
 OUT = ROOT / "site" / "article" / "charts"
 WIDE, NARROW = 860, 350
 SHARE = (1200, 630)
+GOLD = "#f5c518"
+# "Chad Green and club" on Wikimedia Commons, cropped to fit. The license asks for credit.
+PHOTO = ROOT / "site" / "article" / "src" / "share-photo.jpg"
+PHOTO_CREDIT = "Photo: Johnmaxmena2, Wikimedia Commons, CC BY 4.0, cropped."
 ARTICLE_TITLE = "Did the Blue Jays bullpen choke when it mattered?"
+SHARE_ALT = f"{ARTICLE_TITLE} Beside the title, Blue Jays players gather on the mound for a pitching change."
 FONT = "Segoe UI, Arial, sans-serif"
 LETTER = 0.53  # average letter width as a share of the font size
 
@@ -348,28 +353,18 @@ def page_image(body: str, width: int, height: int, theme: Theme, alt: str) -> st
 
 
 def share_image(data: dict) -> str:
-    """The leverage curve at its simplest, with the article title."""
-    steps, look = data["curve"]["league"], DARK
-    art = Drawing(SHARE[0], look)
-    after = art.paragraph(60, 88, ARTICLE_TITLE, 1000, 52, weight=700)
-    art.text(60, after - 8, "Relievers’ results against what was expected, 2015 to 2025", 26, look.soft)
-    x, y = scale(0, len(steps) - 1, 90, 1110), scale(-20, 20, 520, 250)
-    ends = [[(x(i), y(s["miss"] + sign * s["margin"])) for i, s in enumerate(steps)]
-            for sign in (1, -1)]  # fmt: skip
-    art.area([*ends[0], *reversed(ends[1])], look.strip)
-    art.line(60, y(0), 1140, y(0), look.quiet, 2)
-    line = [(x(i), y(s["miss"])) for i, s in enumerate(steps)]
-    for start, end in pairwise(line):
-        art.line(*start, *end, look.blue, 5)
-    for place in line:
-        art.dot(*place, look.blue, 10)
-    art.text(60, 300, "Worse than expected", 22, look.soft)
-    art.text(60, 480, "Better than expected", 22, look.soft)
-    art.text(60, 535, "Small moments", 26, weight=600)
-    art.text(1140, 535, "Big moments", 26, weight=600, anchor="end")
-    art.paragraph(60, 580, NOTICE, 1080, 15, look.soft)
-    alt = f"{ARTICLE_TITLE} {WORDS['chart-1-leverage-curve'](data).alt}"
-    return page_image("".join(art.parts), *SHARE, look, alt)
+    """The link preview: the title beside a photo of a Jays pitching change."""
+    batters = round(sum(step["batters"] for step in data["curve"]["league"]), -3)
+    art, look = Drawing(SHARE[0], DARK), DARK
+    photo = base64.b64encode(PHOTO.read_bytes()).decode()
+    art.parts.append(f'<image x="480" y="0" width="720" height="{SHARE[1]}" '
+                     f'href="data:image/jpeg;base64,{photo}"/>')  # fmt: skip
+    after = art.paragraph(48, 98, ARTICLE_TITLE, 430, 60, weight=700)
+    art.paragraph(48, after - 22, f"What {batters:,} batters say about relievers under pressure",
+                  400, 24, look.soft)  # fmt: skip
+    art.text(48, 474, "athavan.gg/bullpen", 24, GOLD, 700)
+    art.paragraph(48, 528, f"{PHOTO_CREDIT} {NOTICE}", 385, 12, look.soft)
+    return page_image("".join(art.parts), *SHARE, look, SHARE_ALT)
 
 
 def save(name: str, svg: str, width: int, height: int, sharpness: int = 2) -> None:

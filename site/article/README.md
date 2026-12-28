@@ -43,7 +43,7 @@ uv run python scripts/article_tables.py october    # one part: examples, october
    { "source": "/bullpen", "destination": "/bullpen/index.html" },
    ```
 
-6. To list it on the blog, add it to `src/data/posts.ts`. The site opens posts inside its own app, so that link must be a normal `<a href="/bullpen">`, not a router `<Link>`.
+6. It is listed on the blog in `src/data/posts.ts` with `isStatic: true`, which makes the link load the page in full.
 
 ## Counting completed guesses
 
@@ -56,6 +56,10 @@ document.addEventListener('article:interactive', (event) => {
 ```
 
 The event never includes what the reader guessed.
+
+## Link preview photo
+
+[Chad Green and club](https://commons.wikimedia.org/wiki/File:Chad_Green_and_club.png) by Johnmaxmena2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped. Keep the credit on the image and in the page footer.
 
 ## Data notice
 
