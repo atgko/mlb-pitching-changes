@@ -46,6 +46,8 @@ class Theme:
 
 
 LIGHT = Theme("#ffffff", "#191919", "#595959", "#8c8c8c", "#e1e1e1", "#eef1f4", "#cfd6dd", "#1f6fc9")
+# The article page: white panels and the Blog blue from athavan.gg
+PAGE = Theme("#ffffff", "#15101a", "#4a5268", "#7b849c", "#dde1e8", "#eaecf0", "#cbd0d9", "#2468e0")
 DARK = Theme("#101018", "#ececf1", "#b4b4c0", "#8d8d9d", "#30303c", "#242433", "#46465a", "#5aa9ff")
 
 
@@ -322,7 +324,7 @@ DRAW = {"chart-1-leverage-curve": draw_curve, "chart-2-detectable-gap": draw_det
 
 def for_page(name: str, data: dict, width: int) -> str:
     """The bare chart for the article page, which adds the title and caption itself."""
-    art = Drawing(width, DARK)
+    art = Drawing(width, PAGE)
     DRAW[name](data, art)
     return (f'<svg viewBox="0 0 {width} {art.height:.0f}" aria-hidden="true" focusable="false">'
             f'{"".join(art.parts)}</svg>')  # fmt: skip

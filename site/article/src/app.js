@@ -265,7 +265,7 @@
     for (let i = 0; i < OCTOBERS; i += 1) tally[countLost(playOctober())] += 1
     const many = tally.slice(main.lost).reduce((sum, count) => sum + count, 0)
     reveal.replaceChildren(
-      make('p', 'answer', `Four or more were lost in ${many} of ${OCTOBERS.toLocaleString('en-US')} Octobers. You guessed ${guess} in 100.`),
+      make('p', 'answer', `Four or more were lost in ${many} of ${OCTOBERS.toLocaleString('en-US')} Octobers, about ${Math.round((many / OCTOBERS) * 10)} in 10. You guessed ${guess} in 10.`),
       histogram(tally, main.lost),
       make('p', '', `The exact chance is ${percent(main.this_many_or_more)}. The model expects ${main.expected.toFixed(1)} losses from these 12 games, and the Jays had ${main.lost}.`),
       make('p', 'fine', `These chances allow for how many relievers each game ended up using. Leave that out and the exact chance is ${percent(other.this_many_or_more)}, with ${other.expected.toFixed(1)} losses expected. Neither version can say whether the bullpen was good or bad.`),
@@ -278,7 +278,7 @@
     const figure = make('div', 'histogram')
     figure.setAttribute('aria-hidden', 'true')
     tally.slice(0, last + 1).forEach((count, lost) => {
-      const column = make('div', lost >= actual ? 'bar is-many' : 'bar')
+      const column = make('div', lost >= actual ? 'column is-many' : 'column')
       const fill = make('i')
       fill.style.height = `${(count / most) * TALL}px`
       column.append(make('small', '', String(count)), fill, make('span', '', String(lost)))
@@ -286,7 +286,7 @@
       figure.append(column)
     })
     const wrap = make('div')
-    wrap.append(figure, make('p', 'histogram-axis', 'Games lost, out of 12. Blue is four or more.'))
+    wrap.append(figure, make('p', 'histogram-axis', 'Games lost, out of 12. Yellow is four or more.'))
     return wrap
   }
 
