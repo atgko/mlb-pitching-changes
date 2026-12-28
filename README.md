@@ -1,8 +1,11 @@
-# Pull-Timing Model
+# MLB pitching changes
 
-A model of when MLB managers pull their starting pitchers. It reports which teams pull earlier or later than the average manager would in the same spots, and what that timing cost in expected runs, each with an uncertainty range. It starts with the Blue Jays and covers all 30 teams, released as a season-end "Wrapped" style report.
+Two studies of MLB pitching changes, both starting with the Blue Jays and covering all 30 teams:
 
-Status: first results are in. Nine of 30 teams differ from the average manager over 2015 to 2025, and the Blue Jays are average ([results](docs/results-2026.md)). The outcome model missed one of its two pass marks ([Gate 1](docs/gate-1.md)).
+- **Do relievers get worse in big moments?** No, across the league from 2015 to 2025. Two seasons of Blue Jays data are too few to say much about them alone. Read [the article](https://www.athavan.gg/bullpen) or [the results](docs/leverage-study/RESULTS.md).
+- **Which teams pull their starters early or late?** Nine of 30 teams differ from the average manager in the same spots over 2015 to 2025, and the Blue Jays are average. Read [the results](docs/results-2026.md). The outcome model behind this one missed one of its two pass marks ([Gate 1](docs/gate-1.md)).
+
+This repo used to be called `pull-timing-model`, and the code and commands still use that name.
 
 ## See the data yourself
 

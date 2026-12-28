@@ -78,7 +78,7 @@ This began with a different question: do the Jays pull their starters too early?
 
 ## Check it yourself
 
-The code, the saved tables and the rules are in the repo: [github.com/atgko/pull-timing-model](https://github.com/atgko/pull-timing-model). The pre-registration (`PREREG.md`), the range-width check (`FEASIBILITY.md`) and the results (`RESULTS.md`) are in `docs/leverage-study`. To rebuild the results and charts, run `uv run python scripts/leverage_study.py`.
+The code, the saved tables and the rules are in the repo: [github.com/atgko/mlb-pitching-changes](https://github.com/atgko/mlb-pitching-changes). The pre-registration (`PREREG.md`), the range-width check (`FEASIBILITY.md`) and the results (`RESULTS.md`) are in `docs/leverage-study`. To rebuild the results and charts, run `uv run python scripts/leverage_study.py`.
 
 I built this with Claude Code. I set the questions and the rules, and it wrote the code. This is independent analysis, not an MLB product.
 
