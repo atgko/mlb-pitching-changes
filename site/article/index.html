@@ -65,6 +65,19 @@ mark { padding: 0 0.3em; background: var(--pick); color: #000; }
 .bar .back:hover { background: var(--pick); color: #000; }
 .bar svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
+/* How much of the article has been read, in nine innings. app.js adds it and sets --read from 0 to 9. */
+html { scroll-padding-top: 5rem; }
+.bar { position: sticky; top: 0; z-index: 10; }
+.bar:has(.innings) { height: 60px; padding-bottom: 8px; }
+.innings { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; height: 8px; padding-top: 2px; }
+.innings i { overflow: hidden; background: #3b3b46; }
+.innings i::before { content: ''; display: block; height: 100%; background: var(--pick); transform: scaleX(clamp(0, var(--read, 0) - var(--inning), 1)); transform-origin: left; }
+@media (max-width: 760px) {
+  .bar:has(.innings) { height: 48px; }
+  .bar { font-size: 1.1rem; }
+  .bar .back { font-size: 1.25rem; }
+}
+
 /* Opening */
 .hero h1 { margin: 0; font-size: clamp(2.7rem, 5.6vw, 5.4rem); line-height: 0.98; text-wrap: balance; overflow-wrap: break-word; }
 .hero .byline { margin: 1.5rem 0 0; font-size: 1.125rem; }
@@ -347,6 +360,7 @@ footer a:hover { color: var(--pick); }
 
   const DATA = JSON.parse(document.getElementById('article-data').textContent)
   const OCTOBERS = 1000
+  const INNINGS = 9
   const STEP_MS = 160
   const TALL = 130 // pixels, the tallest histogram bar
   const wantsLessMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -632,6 +646,27 @@ footer a:hover { color: var(--pick); }
     return wrap
   }
 
+  /** Fills nine innings along the top bar, the last one as the end of the article comes into view. */
+  function readingProgress(bar, article) {
+    const innings = make('div', 'innings')
+    innings.setAttribute('aria-hidden', 'true')
+    for (let n = 0; n < INNINGS; n += 1) {
+      const inning = make('i')
+      inning.style.setProperty('--inning', n)
+      innings.append(inning)
+    }
+    bar.append(innings)
+    const update = () => {
+      const end = article.getBoundingClientRect().bottom + window.scrollY - window.innerHeight
+      const share = Math.min(1, Math.max(0, window.scrollY / Math.max(1, end)))
+      innings.style.setProperty('--read', (share * INNINGS).toFixed(3))
+    }
+    window.addEventListener('scroll', update, { passive: true })
+    new ResizeObserver(update).observe(article)
+    window.addEventListener('resize', update)
+    update()
+  }
+
   /** Chart 3: point at, tap, or step through teams with the arrow keys. */
   function teamChart(figure) {
     const area = figure.querySelector('.drawings')
@@ -666,6 +701,7 @@ footer a:hover { color: var(--pick); }
   const PIECES = { 'guess-gap': guessGap, champions, replay }
   document.querySelectorAll('[data-interactive]').forEach((root) => PIECES[root.dataset.interactive](root))
   document.querySelectorAll('[data-chart="chart-3-all-teams"]').forEach(teamChart)
+  readingProgress(document.querySelector('.bar'), document.querySelector('article'))
 })()
 </script>
 </body>

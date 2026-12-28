@@ -43,6 +43,19 @@ mark { padding: 0 0.3em; background: var(--pick); color: #000; }
 .bar .back:hover { background: var(--pick); color: #000; }
 .bar svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
+/* How much of the article has been read, in nine innings. app.js adds it and sets --read from 0 to 9. */
+html { scroll-padding-top: 5rem; }
+.bar { position: sticky; top: 0; z-index: 10; }
+.bar:has(.innings) { height: 60px; padding-bottom: 8px; }
+.innings { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; height: 8px; padding-top: 2px; }
+.innings i { overflow: hidden; background: #3b3b46; }
+.innings i::before { content: ''; display: block; height: 100%; background: var(--pick); transform: scaleX(clamp(0, var(--read, 0) - var(--inning), 1)); transform-origin: left; }
+@media (max-width: 760px) {
+  .bar:has(.innings) { height: 48px; }
+  .bar { font-size: 1.1rem; }
+  .bar .back { font-size: 1.25rem; }
+}
+
 /* Opening */
 .hero h1 { margin: 0; font-size: clamp(2.7rem, 5.6vw, 5.4rem); line-height: 0.98; text-wrap: balance; overflow-wrap: break-word; }
 .hero .byline { margin: 1.5rem 0 0; font-size: 1.125rem; }

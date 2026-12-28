@@ -5,6 +5,7 @@
 
   const DATA = JSON.parse(document.getElementById('article-data').textContent)
   const OCTOBERS = 1000
+  const INNINGS = 9
   const STEP_MS = 160
   const TALL = 130 // pixels, the tallest histogram bar
   const wantsLessMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -290,6 +291,27 @@
     return wrap
   }
 
+  /** Fills nine innings along the top bar, the last one as the end of the article comes into view. */
+  function readingProgress(bar, article) {
+    const innings = make('div', 'innings')
+    innings.setAttribute('aria-hidden', 'true')
+    for (let n = 0; n < INNINGS; n += 1) {
+      const inning = make('i')
+      inning.style.setProperty('--inning', n)
+      innings.append(inning)
+    }
+    bar.append(innings)
+    const update = () => {
+      const end = article.getBoundingClientRect().bottom + window.scrollY - window.innerHeight
+      const share = Math.min(1, Math.max(0, window.scrollY / Math.max(1, end)))
+      innings.style.setProperty('--read', (share * INNINGS).toFixed(3))
+    }
+    window.addEventListener('scroll', update, { passive: true })
+    new ResizeObserver(update).observe(article)
+    window.addEventListener('resize', update)
+    update()
+  }
+
   /** Chart 3: point at, tap, or step through teams with the arrow keys. */
   function teamChart(figure) {
     const area = figure.querySelector('.drawings')
@@ -324,4 +346,5 @@
   const PIECES = { 'guess-gap': guessGap, champions, replay }
   document.querySelectorAll('[data-interactive]').forEach((root) => PIECES[root.dataset.interactive](root))
   document.querySelectorAll('[data-chart="chart-3-all-teams"]').forEach(teamChart)
+  readingProgress(document.querySelector('.bar'), document.querySelector('article'))
 })()
