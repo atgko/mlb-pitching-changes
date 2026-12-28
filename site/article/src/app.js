@@ -6,6 +6,7 @@
   const DATA = JSON.parse(document.getElementById('article-data').textContent)
   const OCTOBERS = 1000
   const INNINGS = 9
+  const BREAK_SHARE = 0.2 // of each half inning, spent changing sides
   const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th']
   const STEP_MS = 160
   const TALL = 130 // pixels, the tallest histogram bar
@@ -292,12 +293,19 @@
     return wrap
   }
 
-  /** Where the game would be: 'Top 5th' and the outs so far, or 'Final'. Three outs a side, two sides an inning. */
+  /**
+   * Where the game would be. Each half inning has none, one and two outs, then a short break with
+   * all three lit while the sides change: 'Mid 5th' after the top, 'End 5th' after the bottom.
+   */
   function gameClock(share) {
     if (share >= 1) return { half: 'Final', place: '', outs: 3 }
-    const played = Math.floor(share * INNINGS * 6)
-    const inning = Math.floor(played / 6) + 1
-    return { half: played % 6 < 3 ? 'Top' : 'Bottom', place: ORDINALS[inning - 1], outs: played % 3 }
+    const halves = share * INNINGS * 2
+    const half = Math.floor(halves)
+    const isTop = half % 2 === 0
+    const isLast = half === INNINGS * 2 - 1
+    const outs = Math.min(3, Math.floor(((halves - half) / (1 - BREAK_SHARE)) * 3))
+    const words = outs === 3 && !isLast ? ['Mid', 'End'] : ['Top', 'Bottom']
+    return { half: words[isTop ? 0 : 1], place: ORDINALS[Math.floor(half / 2)], outs }
   }
 
   function scorebug() {
