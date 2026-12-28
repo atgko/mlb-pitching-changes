@@ -111,3 +111,11 @@ def test_no_long_dashes_in_new_files():
                                                  ".svg", ".md"}]  # fmt: skip
     found = [f.name for f in readable if re.search("[\u2013\u2014]", f.read_text(encoding="utf8"))]
     assert found == []
+
+
+def test_series_match_the_real_october(data):
+    rounds = data["october"]["series"]
+    assert [(r["name"], sum(g["won"] for g in r["games"]), len(r["games"])) for r in rounds] == [
+        ("ALDS", 3, 4), ("ALCS", 4, 7), ("World Series", 3, 7)]  # fmt: skip
+    places = [g["led"] for r in rounds for g in r["games"] if g["led"] is not None]
+    assert places == list(range(len(data["october"]["led_games"])))

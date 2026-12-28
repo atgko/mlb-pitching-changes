@@ -43,6 +43,30 @@ mark { padding: 0 0.3em; background: var(--pick); color: #000; }
 .bar .back:hover { background: var(--pick); color: #000; }
 .bar svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
+/* How much of the article has been read, in nine innings. app.js adds it and sets --read from 0 to 9. */
+html { scroll-padding-top: 5rem; }
+.bar { position: sticky; top: 0; z-index: 10; }
+.bar:has(.innings) { height: 60px; padding-bottom: 8px; }
+.innings { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; height: 8px; padding-top: 2px; }
+.innings i { overflow: hidden; background: #3b3b46; }
+.innings i::before { content: ''; display: block; height: 100%; background: var(--pick); transform: scaleX(clamp(0, var(--read, 0) - var(--inning), 1)); transform-origin: left; }
+.scorebug { position: absolute; left: 50%; top: 0; display: flex; align-items: center; gap: 8px; height: calc(100% - 8px); color: #fff; font-size: 1.35rem; translate: -50% 0; }
+.scorebug .half { width: 4.1rem; text-align: right; }
+.scorebug b { width: 2.6rem; color: var(--pick); }
+.scorebug .outs { display: flex; align-items: center; gap: 5px; padding-left: 14px; border-left: 2px solid #3b3b46; font: 400 1rem/1 'Exo 2', sans-serif; }
+.scorebug .outs i { width: 12px; height: 12px; border: 2px solid #8d8d9d; border-radius: 50%; }
+.scorebug .outs i:last-of-type { margin-right: 3px; }
+.scorebug .outs .is-lit { border-color: var(--pick); background: var(--pick); }
+.scorebug.is-final .half { width: auto; color: var(--pick); }
+.scorebug.is-final :is(b, .outs) { display: none; }
+@media (max-width: 760px) {
+  .bar:has(.scorebug) > a:not(.back) { display: none; }
+  .scorebug { right: 16px; left: auto; font-size: 1.2rem; translate: none; }
+  .bar:has(.innings) { height: 48px; }
+  .bar { font-size: 1.1rem; }
+  .bar .back { font-size: 1.25rem; }
+}
+
 /* Opening */
 .hero h1 { margin: 0; font-size: clamp(2.7rem, 5.6vw, 5.4rem); line-height: 0.98; text-wrap: balance; overflow-wrap: break-word; }
 .hero .byline { margin: 1.5rem 0 0; font-size: 1.125rem; }
@@ -173,7 +197,18 @@ legend { margin-bottom: 0.5rem; padding: 0; font-weight: 600; }
 .plot-ends { display: flex; justify-content: space-between; margin: 0 0 0.3rem 8.2rem; font-weight: 600; }
 .plot-axis { color: var(--soft); }
 
-.games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.play .next-part { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2.2rem, 4vw, 3rem); border-top: 4px solid var(--blue); }
+.next-part label { display: block; margin-top: 0.6rem; }
+.your-guess { display: block; margin-top: 1rem; }
+.round { margin-bottom: 1.3rem; }
+.round-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.5rem; }
+.round h4, .round-score { margin: 0; font: 700 1.4rem/1.2 var(--display); }
+.round-score { color: var(--pick); }
+.games .is-unplayed { opacity: 0.6; }
+.play .flip { margin: 0.6rem 0 0; font-weight: 600; }
+.flip:empty { display: none; }
+.play .ending { min-height: 1.2em; margin: 1.2rem 0 0.4rem; }
+.games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .games li { display: flex; flex-direction: column; min-height: 7rem; margin: 0; padding: 0.5rem 0.6rem; border: 3px solid var(--grid); border-radius: 10px 3px 10px 3px; font-size: 0.9rem; line-height: 1.35; }
 .games strong { margin-top: auto; font: 700 1.25rem/1.2 var(--display); }
 .game-odds { color: var(--soft); }

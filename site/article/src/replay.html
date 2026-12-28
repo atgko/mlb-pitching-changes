@@ -2,15 +2,21 @@
   <h3 id="replay-title">Replay the October</h3>
   <p>
     The Jays led 12 games when the starter left. Each has its own chance of being lost, taken from
-    the model. Play the month again and see how many get away.
+    the model. The other six games keep their real results. Play the month again and see how far the
+    Jays get.
   </p>
-  <ol class="games"></ol>
+  <div class="rounds"></div>
   <button type="button" class="play-one">Play one October</button>
-  <p class="tally" aria-live="polite"></p>
-  <form>
+  <div aria-live="polite">
+    <p class="ending answer"></p>
+    <p class="tally"></p>
+  </div>
+  <form class="next-part">
+    <h3>Now guess the odds</h3>
     <label for="replay-input">
-      In how many Octobers out of 10 would a team in this spot lose four or more?
-      Your guess: <output>0</output>
+      In how many Octobers out of 10 would a team in this spot lose four or more of these 12
+      games?
+      <span class="your-guess">Your guess: <output>0</output></span>
     </label>
     <input id="replay-input" type="range" min="0" max="10" step="1" value="0" />
     <p class="ends" aria-hidden="true"><span>0, never</span><span>10, always</span></p>

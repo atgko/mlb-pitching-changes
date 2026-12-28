@@ -5,6 +5,9 @@
 
   const DATA = JSON.parse(document.getElementById('article-data').textContent)
   const OCTOBERS = 1000
+  const INNINGS = 9
+  const BREAK_SHARE = 0.2 // of each half inning, spent changing sides
+  const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th']
   const STEP_MS = 160
   const TALL = 130 // pixels, the tallest histogram bar
   const wantsLessMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -209,11 +212,11 @@
   const countLost = (october) => october.filter(Boolean).length
 
   function replay(root) {
-    const list = root.querySelector('.games')
+    const rounds = DATA.series.map((series) => roundRow(root.querySelector('.rounds'), series))
     const playOne = root.querySelector('.play-one')
     const form = root.querySelector('form')
     const input = showValue(form)
-    const results = DATA.games.map((game) => {
+    const results = DATA.games.map((game, place) => {
       const item = make('li')
       const result = make('strong', '', '')
       item.append(
@@ -221,12 +224,12 @@
         make('span', 'game-odds', `Led by ${game.lead}. Chance of losing: ${percent(game.chance_lost)}`),
         result,
       )
-      list.append(item)
+      rounds.find(({ series }) => series.games.some(({ led }) => led === place)).list.append(item)
       return { item, result }
     })
     playOne.addEventListener('click', () => {
       if (isLocked(playOne)) return
-      showOctober(root, playOne, results)
+      showOctober(root, playOne, results, rounds)
     })
     form.addEventListener('submit', (event) => {
       event.preventDefault()
@@ -239,13 +242,74 @@
     })
   }
 
-  async function showOctober(root, button, results) {
+  function roundRow(root, series) {
+    const row = make('section', 'round')
+    const score = make('span', 'round-score')
+    const title = make('h4', '', `${series.name}, ${series.opponent}`)
+    const list = make('ol', 'games')
+    const top = make('div', 'round-top')
+    top.append(title, score)
+    const flip = make('p', 'flip', '')
+    row.append(top, list, flip)
+    root.append(row)
+    return { series, score, list, flip }
+  }
+
+  /**
+   * One round in order, stopping once a team has the wins it needs. A replay can tie the ALDS 2-2,
+   * but the real one had no Game 5, so the model has no chance for it: a coin flip decides.
+   */
+  function playRound({ name, opponent, needed, games }, october, isHeads) {
+    let [won, lost] = [0, 0]
+    const unplayed = []
+    for (const { led, won: reallyWon } of games) {
+      if (Math.max(won, lost) === needed) {
+        if (led !== null) unplayed.push(led)
+      } else if (led === null ? reallyWon : !october[led]) won += 1
+      else lost += 1
+    }
+    const isFlipped = Math.max(won, lost) < needed
+    if (isFlipped && isHeads) won += 1
+    else if (isFlipped) lost += 1
+    return { name, opponent, won, lost, unplayed, isFlipped, isWon: won === needed }
+  }
+
+  /** How far the Jays get. Only the games they led can change. */
+  function playRounds(october, isHeads) {
+    const rounds = []
+    let ending = ''
+    for (const series of DATA.series) {
+      const round = playRound(series, october, isHeads)
+      if (ending) {
+        const all = series.games.map(({ led }) => led).filter((led) => led !== null)
+        rounds.push({ words: 'Not reached', unplayed: all })
+        continue
+      }
+      const score = `${Math.max(round.won, round.lost)}-${Math.min(round.won, round.lost)}`
+      const flip = round.isFlipped ? `Game 5, by coin flip: ${round.isWon ? '✓ Won' : '✕ Lost'}. The real series ended in four, so the model has no chance for it.` : ''
+      rounds.push({ words: `${round.isWon ? 'Won' : 'Lost'} ${score}`, unplayed: round.unplayed, flip })
+      if (!round.isWon) ending = `The ${round.opponent} knock the Jays out in the ${round.name}.`
+    }
+    if (rounds.at(-1).words.startsWith('Lost')) ending = `The Jays lose the World Series ${rounds.at(-1).words.slice(5)}.`
+    return {
+      rounds,
+      ending: ending || `The Jays win the World Series ${rounds.at(-1).words.slice(4)}!`,
+      isShort: rounds.some(({ unplayed }) => unplayed.length),
+    }
+  }
+
+  async function showOctober(root, button, results, rounds) {
     const tally = root.querySelector('.tally')
     const october = playOctober()
     button.setAttribute('aria-disabled', 'true')
+    const ending = root.querySelector('.ending')
+    const story = playRounds(october, Math.random() < 0.5)
     tally.textContent = ''
+    ending.textContent = ''
+    for (const { score, flip } of rounds) score.textContent = flip.textContent = ''
     for (const { item, result } of results) {
       delete item.dataset.result
+      item.classList.remove('is-unplayed')
       result.textContent = ''
     }
     for (const [place, { item, result }] of results.entries()) {
@@ -253,7 +317,13 @@
       item.dataset.result = october[place] ? 'lost' : 'won'
       result.textContent = october[place] ? '✕ Lost' : '✓ Won'
     }
-    tally.textContent = `This October: ${countLost(october)} of ${october.length} lost. The Jays lost ${DATA.replay.main.lost}.`
+    story.rounds.forEach(({ words, unplayed, flip = '' }, n) => {
+      rounds[n].score.textContent = words
+      rounds[n].flip.textContent = flip
+      unplayed.forEach((place) => results[place].item.classList.add('is-unplayed'))
+    })
+    ending.textContent = story.ending
+    tally.textContent = `This October: ${countLost(october)} of ${october.length} lost from ahead. In real life, the Jays lost ${DATA.replay.main.lost}, and the World Series in seven.${story.isShort ? ' Faded games would not have been played, but still count here.' : ''}`
     button.setAttribute('aria-disabled', 'false')
     button.textContent = 'Play another October'
     report('replay', 'played-one')
@@ -290,6 +360,62 @@
     return wrap
   }
 
+  /**
+   * Where the game would be. Each half inning has none, one and two outs, then a short break with
+   * all three lit while the sides change: 'Mid 5th' after the top, 'End 5th' after the bottom.
+   */
+  function gameClock(share) {
+    if (share >= 1) return { half: 'Final', place: '', outs: 3 }
+    const halves = share * INNINGS * 2
+    const half = Math.floor(halves)
+    const isTop = half % 2 === 0
+    const isLast = half === INNINGS * 2 - 1
+    const outs = Math.min(3, Math.floor(((halves - half) / (1 - BREAK_SHARE)) * 3))
+    const words = outs === 3 && !isLast ? ['Mid', 'End'] : ['Top', 'Bottom']
+    return { half: words[isTop ? 0 : 1], place: ORDINALS[Math.floor(half / 2)], outs }
+  }
+
+  function scorebug() {
+    const bug = make('div', 'scorebug')
+    bug.setAttribute('aria-hidden', 'true')
+    const [half, place] = [make('span', 'half'), make('b')]
+    const outs = make('span', 'outs')
+    const lights = [1, 2, 3].map(() => make('i'))
+    outs.append(...lights, 'outs')
+    bug.append(half, place, outs)
+    const show = (share) => {
+      const clock = gameClock(share)
+      half.textContent = clock.half
+      place.textContent = clock.place
+      bug.classList.toggle('is-final', share >= 1)
+      lights.forEach((light, n) => light.classList.toggle('is-lit', n < clock.outs))
+    }
+    return { bug, show }
+  }
+
+  /** Reading progress as a ball game: the scorebug, and nine innings filling along the top bar. */
+  function readingProgress(bar, article) {
+    const innings = make('div', 'innings')
+    innings.setAttribute('aria-hidden', 'true')
+    for (let n = 0; n < INNINGS; n += 1) {
+      const inning = make('i')
+      inning.style.setProperty('--inning', n)
+      innings.append(inning)
+    }
+    const { bug, show } = scorebug()
+    bar.append(bug, innings)
+    const update = () => {
+      const end = article.getBoundingClientRect().bottom + window.scrollY - window.innerHeight
+      const share = Math.min(1, Math.max(0, window.scrollY / Math.max(1, end)))
+      show(share)
+      innings.style.setProperty('--read', (share * INNINGS).toFixed(3))
+    }
+    window.addEventListener('scroll', update, { passive: true })
+    new ResizeObserver(update).observe(article)
+    window.addEventListener('resize', update)
+    update()
+  }
+
   /** Chart 3: point at, tap, or step through teams with the arrow keys. */
   function teamChart(figure) {
     const area = figure.querySelector('.drawings')
@@ -324,4 +450,5 @@
   const PIECES = { 'guess-gap': guessGap, champions, replay }
   document.querySelectorAll('[data-interactive]').forEach((root) => PIECES[root.dataset.interactive](root))
   document.querySelectorAll('[data-chart="chart-3-all-teams"]').forEach(teamChart)
+  readingProgress(document.querySelector('.bar'), document.querySelector('article'))
 })()
