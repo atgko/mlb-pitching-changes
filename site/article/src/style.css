@@ -1,0 +1,160 @@
+/* Matches the article pages on athavan.gg. The page is dark only, like the site. */
+:root {
+  color-scheme: dark;
+  --surface: #101018;
+  --panel: #191924;
+  --ink: #ececf1;
+  --soft: #b4b4c0;
+  --quiet: #8d8d9d;
+  --grid: #30303c;
+  --band: #46465a;
+  --blue: #5aa9ff;
+  --gold: #f5c518;
+  --display: 'Rajdhani', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 1.125rem/1.7 'Exo 2', sans-serif;
+}
+
+a { color: var(--gold); text-decoration: none; text-underline-offset: 0.2em; }
+a:hover { text-decoration: underline; }
+article p a { text-decoration: underline; }
+code { overflow-wrap: anywhere; color: #fff; font-size: 0.9em; }
+mark { padding: 0 0.3em; background: var(--gold); color: #101018; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.9rem clamp(1.25rem, 4vw, 2.5rem);
+  border-bottom: 2px solid var(--gold);
+  font-family: var(--display);
+  font-weight: 600;
+}
+header a:first-child { color: #fff; font-size: 1.25rem; font-weight: 700; }
+
+article {
+  display: grid;
+  grid-template-columns: minmax(1.25rem, 1fr) minmax(0, 36rem) minmax(1.25rem, 1fr);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vw, 5.5rem) 0;
+}
+article > * { grid-column: 2; margin: 0 0 1.4rem; }
+article > figure { grid-column: 1 / -1; width: calc(100% - 2.5rem); max-width: 860px; margin: 1rem auto 2.6rem; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.15; }
+h1 { margin-bottom: 0.9rem; font-size: clamp(2.3rem, 6vw, 3.5rem); line-height: 1.05; text-wrap: balance; }
+h2 { margin-top: 1.6rem; margin-bottom: 0.7rem; font-size: 1.75rem; }
+h3 { margin: 0; font-size: 1.45rem; }
+.byline { margin-bottom: 2.4rem; color: var(--soft); font-size: 1rem; }
+article > ul { padding-left: 1.25rem; }
+li + li { margin-top: 0.5rem; }
+.notice { padding: 1rem 1.2rem; border: 1px solid var(--quiet); font-size: 1rem; }
+
+/* Charts */
+figcaption p { max-width: 65ch; margin: 0.3rem 0 1.2rem; color: var(--soft); font-size: 1rem; line-height: 1.55; }
+.drawings svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.drawings .narrow { display: none; }
+@media (max-width: 700px) {
+  .drawings .narrow { display: block; }
+  .drawings .wide { display: none; }
+}
+.readout { min-height: 3.2em; margin: 0.6rem 0 0; font-size: 1rem; line-height: 1.6; }
+[data-team] { cursor: pointer; }
+.drawings:has(.is-picked) [data-team]:not(.is-picked) { opacity: 0.45; }
+.source { margin: 0.6rem 0 0; color: var(--soft); font-size: 0.9rem; line-height: 1.5; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+summary { width: fit-content; color: var(--gold); cursor: pointer; }
+.numbers { margin-top: 0.8rem; font-size: 1rem; overflow-x: auto; }
+@media (max-width: 700px) {
+  .numbers table { font-size: 0.85rem; }
+  .numbers :is(th, td) { padding-right: 0.5rem; }
+}
+.methods { padding: 0.9rem 1.2rem; background: var(--panel); }
+.methods summary { font-weight: 600; }
+.methods ul { margin: 0.8rem 0 0.3rem; padding-left: 1.25rem; font-size: 1rem; line-height: 1.6; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.4; }
+th, td { padding: 0.5rem 0.8rem 0.5rem 0; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; }
+tbody th { font-weight: 400; }
+
+/* Interactives */
+.play { margin: 0.8rem 0 2.2rem; padding: 1.4rem clamp(1rem, 4vw, 1.6rem); background: var(--panel); }
+.play p { margin: 0.5rem 0 1rem; }
+.play form { margin: 1rem 0 0; }
+.play label { font-weight: 600; }
+.play output { display: inline-block; min-width: 1.6em; color: var(--gold); font-weight: 600; }
+.play input[type='range'] { display: block; width: 100%; height: 2.75rem; margin: 0; accent-color: var(--gold); }
+.play .ends { display: flex; justify-content: space-between; margin: 0 0 1rem; color: var(--soft); font-size: 0.95rem; }
+.play button {
+  min-height: 2.75rem;
+  padding: 0.4rem 1.2rem;
+  border: 0;
+  background: var(--gold);
+  color: #101018;
+  font: 700 1.15rem var(--display);
+  cursor: pointer;
+}
+.play button:hover { background: #ffe066; }
+.play button[aria-disabled='true'] { background: var(--band); color: var(--ink); cursor: default; }
+.play .answer { font-size: 1.2rem; font-weight: 600; line-height: 1.45; }
+.play .reveal:not(:empty) { margin-top: 1.4rem; padding-top: 0.6rem; border-top: 1px solid var(--quiet); }
+.play .fine { color: var(--soft); font-size: 0.95rem; line-height: 1.55; }
+.play .nudge { min-height: 1.7em; margin: 0.4rem 0 0; font-size: 1rem; }
+
+fieldset { margin: 0 0 1rem; padding: 0; border: 0; }
+legend { margin-bottom: 0.5rem; padding: 0; font-weight: 600; }
+.picks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; }
+.picks label { position: relative; display: grid; place-items: center; height: 2.75rem; border: 1px solid var(--quiet); cursor: pointer; }
+.picks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.picks label:has(:checked) { border-color: var(--gold); background: var(--gold); color: #101018; }
+.picks label:has(:focus-visible) { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.plot { margin: 1rem 0; font-size: 0.95rem; }
+.plot-row { display: grid; grid-template-columns: 8.2rem 1fr; align-items: center; height: 1.8rem; line-height: 1; }
+.plot-name { white-space: nowrap; color: var(--soft); }
+.plot-track { position: relative; height: 100%; }
+.plot-track > * { position: absolute; top: 50%; translate: -50% -50%; }
+.plot-track .zero { width: 1px; height: 100%; background: var(--quiet); }
+.plot-track :is(.mark-range, .mark-chance) { translate: 0 -50%; }
+.mark-range { height: 3px; background: var(--blue); }
+.mark-chance { height: 100%; background: var(--band); }
+.mark-dot, .mark-hollow { width: 13px; height: 13px; border-radius: 50%; background: var(--ink); }
+.mark-dot.is-better { background: var(--blue); }
+.mark-hollow { border: 3px solid var(--blue); background: var(--panel); }
+.mark-average { width: 5px; height: 100%; background: #fff; }
+.plot-track .mark-guess { width: 12px; height: 12px; background: var(--gold); rotate: 45deg; }
+.is-average { margin-top: 0.7rem; }
+.is-average .plot-name { color: var(--ink); font-weight: 600; }
+.is-apart { margin-top: 0.7rem; padding-top: 0.4rem; border-top: 1px solid var(--grid); height: 2.3rem; }
+.play .plot-note { margin: 0 0 0.4rem 8.2rem; color: var(--soft); font-size: 0.9rem; }
+.plot-ends { display: flex; justify-content: space-between; margin: 0 0 0.3rem 8.2rem; font-weight: 600; }
+.plot-axis { color: var(--soft); }
+
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 0.4rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.games li { display: flex; flex-direction: column; min-height: 7rem; margin: 0; padding: 0.5rem 0.6rem; border: 1px solid var(--grid); font-size: 0.9rem; line-height: 1.35; }
+.games strong { margin-top: auto; font-weight: 600; }
+.game-odds { color: var(--soft); }
+.games [data-result='lost'] { border-color: var(--blue); background: #1c3654; }
+.games [data-result='won'] { border-color: var(--quiet); }
+.tally { min-height: 1.7em; font-weight: 600; }
+
+.histogram { display: flex; gap: 2px; align-items: flex-start; height: 13rem; margin-top: 1rem; }
+.bar { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; height: 10.8rem; min-width: 0; font-size: 0.9rem; line-height: 1.5; position: relative; }
+.bar i { width: 100%; border-radius: 4px 4px 0 0; background: var(--quiet); }
+.bar.is-many i { background: var(--blue); }
+.bar small { color: var(--soft); font-size: 0.8rem; }
+.bar b { position: absolute; top: 100%; font-weight: 600; white-space: nowrap; }
+.play .histogram-axis { margin-top: 0; color: var(--soft); font-size: 0.95rem; }
+
+footer { padding: 2rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem; border-top: 1px solid var(--grid); font-size: 1rem; }
+footer p { margin: 0 0 0.6rem; color: var(--soft); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }

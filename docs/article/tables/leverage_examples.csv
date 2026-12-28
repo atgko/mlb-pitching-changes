@@ -1,0 +1,6 @@
+words,detail,inning,outs,lead,leverage
+"5th inning, 9-1 game","nobody on, nobody out",5,0,8,0.11929
+"9th inning, three-run lead","nobody on, nobody out",9,0,3,0.76628
+"4th inning, tie game","nobody on, nobody out",4,0,0,1.07302
+"7th inning, tie game","nobody on, nobody out",7,0,0,1.52625
+"9th inning, tie game, bases loaded","bottom half, two out",9,2,0,6.37616

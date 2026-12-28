@@ -1,0 +1,21 @@
+<section class="play" data-interactive="replay" aria-labelledby="replay-title">
+  <h3 id="replay-title">Replay the October</h3>
+  <p>
+    The Jays led 12 games when the starter left. Each has its own chance of being lost, taken from
+    the model. Play the month again and see how many get away.
+  </p>
+  <ol class="games"></ol>
+  <button type="button" class="play-one">Play one October</button>
+  <p class="tally" aria-live="polite"></p>
+  <form>
+    <label for="replay-input">
+      In how many Octobers out of 100 would a team in this spot lose four or more?
+      Your guess: <output>50</output>
+    </label>
+    <input id="replay-input" type="range" min="0" max="100" step="1" value="50" />
+    <p class="ends" aria-hidden="true"><span>0, never</span><span>100, always</span></p>
+    <button type="submit">Lock in and run 1,000</button>
+  </form>
+  <div class="reveal" aria-live="polite"></div>
+  <noscript><p>This simulation needs JavaScript. The text around it gives the result.</p></noscript>
+</section>

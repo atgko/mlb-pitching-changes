@@ -1,0 +1,10 @@
+date,step,inning,outs_pre,out_kind,out_runs,pitcher_name,batter_name,left
+2025-10-07,42,4,1,hr,3,Louis Varland,Aaron Judge,tied
+2025-10-07,50,5,1,hr,1,Louis Varland,Jazz Chisholm,behind
+2025-10-17,63,8,0,hr,1,Brendon Little,Cal Raleigh,tied
+2025-10-17,67,8,0,hr,4,Seranthony Dominguez,Eugenio Suarez,behind
+2025-10-27,44,5,2,single,1,Mason Fluharty,Freddie Freeman,tied
+2025-10-27,61,7,1,hr,1,Seranthony Dominguez,Shohei Ohtani,tied
+2025-10-27,153,18,0,hr,1,Brendon Little,Freddie Freeman,over
+2025-11-01,74,9,1,hr,1,Jeff Hoffman,Miguel Rojas,tied
+2025-11-01,94,11,2,hr,1,Shane Bieber,Will Smith,behind
