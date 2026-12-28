@@ -23,7 +23,7 @@ from verify_article_numbers import ARTICLE
 
 SITE = ROOT / "site" / "article"
 SRC = SITE / "src"
-ADDRESS = "https://athavan.gg/bullpen"
+ADDRESS = "https://www.athavan.gg/bullpen"  # the bare domain redirects here
 # Shown in the byline. Set to None and the page says "in progress" and hides from search engines.
 PUBLISHED = "December 28, 2026"
 CHARTS = {name.split("-")[1]: name for name in WORDS}
