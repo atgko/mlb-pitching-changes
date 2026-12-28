@@ -14,6 +14,7 @@ import polars as pl
 from league_chart import NAMES
 
 from pull_timing.bullpen_study import HIGH_FROM, LOW_BELOW
+from pull_timing.plays import WOBA
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "docs" / "leverage-study" / "tables"
@@ -59,7 +60,8 @@ def curve() -> dict:
     margin = sqrt(high["margin"] ** 2 + low["margin"] ** 2)
     return {"small_below": LOW_BELOW, "big_from": HIGH_FROM, "league": spans["2015 to 2025"],
             "check_2026": spans["2026"],
-            "gap": {"value": gap, "low": gap - margin, "high": gap + margin}}  # fmt: skip
+            "gap": {"value": gap, "low": gap - margin, "high": gap + margin,
+                    "single": WOBA["single"] * 1000}}  # fmt: skip
 
 
 def teams() -> dict:
