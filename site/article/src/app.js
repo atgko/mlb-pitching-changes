@@ -6,6 +6,7 @@
   const DATA = JSON.parse(document.getElementById('article-data').textContent)
   const OCTOBERS = 1000
   const INNINGS = 9
+  const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th']
   const STEP_MS = 160
   const TALL = 130 // pixels, the tallest histogram bar
   const wantsLessMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -291,7 +292,33 @@
     return wrap
   }
 
-  /** Fills nine innings along the top bar, the last one as the end of the article comes into view. */
+  /** Where the game would be: 'Top 5th' and the outs so far, or 'Final'. Three outs a side, two sides an inning. */
+  function gameClock(share) {
+    if (share >= 1) return { half: 'Final', place: '', outs: 3 }
+    const played = Math.floor(share * INNINGS * 6)
+    const inning = Math.floor(played / 6) + 1
+    return { half: played % 6 < 3 ? 'Top' : 'Bottom', place: ORDINALS[inning - 1], outs: played % 3 }
+  }
+
+  function scorebug() {
+    const bug = make('div', 'scorebug')
+    bug.setAttribute('aria-hidden', 'true')
+    const [half, place] = [make('span', 'half'), make('b')]
+    const outs = make('span', 'outs')
+    const lights = [1, 2, 3].map(() => make('i'))
+    outs.append(...lights, 'outs')
+    bug.append(half, place, outs)
+    const show = (share) => {
+      const clock = gameClock(share)
+      half.textContent = clock.half
+      place.textContent = clock.place
+      bug.classList.toggle('is-final', share >= 1)
+      lights.forEach((light, n) => light.classList.toggle('is-lit', n < clock.outs))
+    }
+    return { bug, show }
+  }
+
+  /** Reading progress as a ball game: the scorebug, and nine innings filling along the top bar. */
   function readingProgress(bar, article) {
     const innings = make('div', 'innings')
     innings.setAttribute('aria-hidden', 'true')
@@ -300,10 +327,12 @@
       inning.style.setProperty('--inning', n)
       innings.append(inning)
     }
-    bar.append(innings)
+    const { bug, show } = scorebug()
+    bar.append(bug, innings)
     const update = () => {
       const end = article.getBoundingClientRect().bottom + window.scrollY - window.innerHeight
       const share = Math.min(1, Math.max(0, window.scrollY / Math.max(1, end)))
+      show(share)
       innings.style.setProperty('--read', (share * INNINGS).toFixed(3))
     }
     window.addEventListener('scroll', update, { passive: true })

@@ -50,7 +50,18 @@ html { scroll-padding-top: 5rem; }
 .innings { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; height: 8px; padding-top: 2px; }
 .innings i { overflow: hidden; background: #3b3b46; }
 .innings i::before { content: ''; display: block; height: 100%; background: var(--pick); transform: scaleX(clamp(0, var(--read, 0) - var(--inning), 1)); transform-origin: left; }
+.scorebug { position: absolute; left: 50%; top: 0; display: flex; align-items: center; gap: 8px; height: calc(100% - 8px); color: #fff; font-size: 1.35rem; translate: -50% 0; }
+.scorebug .half { width: 4.1rem; text-align: right; }
+.scorebug b { width: 2.6rem; color: var(--pick); }
+.scorebug .outs { display: flex; align-items: center; gap: 5px; padding-left: 14px; border-left: 2px solid #3b3b46; font: 400 1rem/1 'Exo 2', sans-serif; }
+.scorebug .outs i { width: 12px; height: 12px; border: 2px solid #8d8d9d; border-radius: 50%; }
+.scorebug .outs i:last-of-type { margin-right: 3px; }
+.scorebug .outs .is-lit { border-color: var(--pick); background: var(--pick); }
+.scorebug.is-final .half { width: auto; color: var(--pick); }
+.scorebug.is-final :is(b, .outs) { display: none; }
 @media (max-width: 760px) {
+  .bar:has(.scorebug) > a:not(.back) { display: none; }
+  .scorebug { right: 16px; left: auto; font-size: 1.2rem; translate: none; }
   .bar:has(.innings) { height: 48px; }
   .bar { font-size: 1.1rem; }
   .bar .back { font-size: 1.25rem; }

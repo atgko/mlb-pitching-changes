@@ -72,7 +72,18 @@ html { scroll-padding-top: 5rem; }
 .innings { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; height: 8px; padding-top: 2px; }
 .innings i { overflow: hidden; background: #3b3b46; }
 .innings i::before { content: ''; display: block; height: 100%; background: var(--pick); transform: scaleX(clamp(0, var(--read, 0) - var(--inning), 1)); transform-origin: left; }
+.scorebug { position: absolute; left: 50%; top: 0; display: flex; align-items: center; gap: 8px; height: calc(100% - 8px); color: #fff; font-size: 1.35rem; translate: -50% 0; }
+.scorebug .half { width: 4.1rem; text-align: right; }
+.scorebug b { width: 2.6rem; color: var(--pick); }
+.scorebug .outs { display: flex; align-items: center; gap: 5px; padding-left: 14px; border-left: 2px solid #3b3b46; font: 400 1rem/1 'Exo 2', sans-serif; }
+.scorebug .outs i { width: 12px; height: 12px; border: 2px solid #8d8d9d; border-radius: 50%; }
+.scorebug .outs i:last-of-type { margin-right: 3px; }
+.scorebug .outs .is-lit { border-color: var(--pick); background: var(--pick); }
+.scorebug.is-final .half { width: auto; color: var(--pick); }
+.scorebug.is-final :is(b, .outs) { display: none; }
 @media (max-width: 760px) {
+  .bar:has(.scorebug) > a:not(.back) { display: none; }
+  .scorebug { right: 16px; left: auto; font-size: 1.2rem; translate: none; }
   .bar:has(.innings) { height: 48px; }
   .bar { font-size: 1.1rem; }
   .bar .back { font-size: 1.25rem; }
@@ -361,6 +372,7 @@ footer a:hover { color: var(--pick); }
   const DATA = JSON.parse(document.getElementById('article-data').textContent)
   const OCTOBERS = 1000
   const INNINGS = 9
+  const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th']
   const STEP_MS = 160
   const TALL = 130 // pixels, the tallest histogram bar
   const wantsLessMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -646,7 +658,33 @@ footer a:hover { color: var(--pick); }
     return wrap
   }
 
-  /** Fills nine innings along the top bar, the last one as the end of the article comes into view. */
+  /** Where the game would be: 'Top 5th' and the outs so far, or 'Final'. Three outs a side, two sides an inning. */
+  function gameClock(share) {
+    if (share >= 1) return { half: 'Final', place: '', outs: 3 }
+    const played = Math.floor(share * INNINGS * 6)
+    const inning = Math.floor(played / 6) + 1
+    return { half: played % 6 < 3 ? 'Top' : 'Bottom', place: ORDINALS[inning - 1], outs: played % 3 }
+  }
+
+  function scorebug() {
+    const bug = make('div', 'scorebug')
+    bug.setAttribute('aria-hidden', 'true')
+    const [half, place] = [make('span', 'half'), make('b')]
+    const outs = make('span', 'outs')
+    const lights = [1, 2, 3].map(() => make('i'))
+    outs.append(...lights, 'outs')
+    bug.append(half, place, outs)
+    const show = (share) => {
+      const clock = gameClock(share)
+      half.textContent = clock.half
+      place.textContent = clock.place
+      bug.classList.toggle('is-final', share >= 1)
+      lights.forEach((light, n) => light.classList.toggle('is-lit', n < clock.outs))
+    }
+    return { bug, show }
+  }
+
+  /** Reading progress as a ball game: the scorebug, and nine innings filling along the top bar. */
   function readingProgress(bar, article) {
     const innings = make('div', 'innings')
     innings.setAttribute('aria-hidden', 'true')
@@ -655,10 +693,12 @@ footer a:hover { color: var(--pick); }
       inning.style.setProperty('--inning', n)
       innings.append(inning)
     }
-    bar.append(innings)
+    const { bug, show } = scorebug()
+    bar.append(bug, innings)
     const update = () => {
       const end = article.getBoundingClientRect().bottom + window.scrollY - window.innerHeight
       const share = Math.min(1, Math.max(0, window.scrollY / Math.max(1, end)))
+      show(share)
       innings.style.setProperty('--read', (share * INNINGS).toFixed(3))
     }
     window.addEventListener('scroll', update, { passive: true })
