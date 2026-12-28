@@ -212,11 +212,11 @@
   const countLost = (october) => october.filter(Boolean).length
 
   function replay(root) {
-    const list = root.querySelector('.games')
+    const rounds = DATA.series.map((series) => roundRow(root.querySelector('.rounds'), series))
     const playOne = root.querySelector('.play-one')
     const form = root.querySelector('form')
     const input = showValue(form)
-    const results = DATA.games.map((game) => {
+    const results = DATA.games.map((game, place) => {
       const item = make('li')
       const result = make('strong', '', '')
       item.append(
@@ -224,12 +224,12 @@
         make('span', 'game-odds', `Led by ${game.lead}. Chance of losing: ${percent(game.chance_lost)}`),
         result,
       )
-      list.append(item)
+      rounds.find(({ series }) => series.games.some(({ led }) => led === place)).list.append(item)
       return { item, result }
     })
     playOne.addEventListener('click', () => {
       if (isLocked(playOne)) return
-      showOctober(root, playOne, results)
+      showOctober(root, playOne, results, rounds)
     })
     form.addEventListener('submit', (event) => {
       event.preventDefault()
@@ -242,13 +242,68 @@
     })
   }
 
-  async function showOctober(root, button, results) {
+  function roundRow(root, series) {
+    const row = make('section', 'round')
+    const score = make('span', 'round-score')
+    const title = make('h4', '', `${series.name}, ${series.opponent}`)
+    const list = make('ol', 'games')
+    const top = make('div', 'round-top')
+    top.append(title, score)
+    row.append(top, list)
+    root.append(row)
+    return { series, score, list }
+  }
+
+  /** One round in order, stopping once a team has the wins it needs. */
+  function playRound({ name, opponent, needed, games }, october) {
+    let [won, lost] = [0, 0]
+    const unplayed = []
+    for (const { led, won: reallyWon } of games) {
+      if (Math.max(won, lost) === needed) {
+        if (led !== null) unplayed.push(led)
+      } else if (led === null ? reallyWon : !october[led]) won += 1
+      else lost += 1
+    }
+    return { name, opponent, won, lost, unplayed, isWon: won === needed, isLost: lost === needed }
+  }
+
+  /** How far the Jays get. Only the led games can change; the real ALDS had no Game 5 to replay. */
+  function playRounds(october) {
+    const rounds = []
+    let ending = ''
+    for (const series of DATA.series) {
+      const round = playRound(series, october)
+      if (ending) {
+        const all = series.games.map(({ led }) => led).filter((led) => led !== null)
+        rounds.push({ words: 'Not reached', unplayed: all })
+        continue
+      }
+      const score = `${Math.max(round.won, round.lost)}-${Math.min(round.won, round.lost)}`
+      const result = round.isWon ? 'Won' : round.isLost ? 'Lost' : 'Tied'
+      rounds.push({ words: `${result} ${score}`, unplayed: round.unplayed })
+      if (round.isLost) ending = `The ${round.opponent} knock the Jays out in the ${round.name}.`
+      else if (!round.isWon) ending = `The ${round.name} is tied ${score}. The real one never had a deciding Game 5, so this replay stops here.`
+    }
+    if (rounds.at(-1).words.startsWith('Lost')) ending = `The Jays lose the World Series ${rounds.at(-1).words.slice(5)}.`
+    return {
+      rounds,
+      ending: ending || `The Jays win the World Series ${rounds.at(-1).words.slice(4)}!`,
+      isShort: rounds.some(({ unplayed }) => unplayed.length),
+    }
+  }
+
+  async function showOctober(root, button, results, rounds) {
     const tally = root.querySelector('.tally')
     const october = playOctober()
     button.setAttribute('aria-disabled', 'true')
+    const ending = root.querySelector('.ending')
+    const story = playRounds(october)
     tally.textContent = ''
+    ending.textContent = ''
+    for (const { score } of rounds) score.textContent = ''
     for (const { item, result } of results) {
       delete item.dataset.result
+      item.classList.remove('is-unplayed')
       result.textContent = ''
     }
     for (const [place, { item, result }] of results.entries()) {
@@ -256,7 +311,12 @@
       item.dataset.result = october[place] ? 'lost' : 'won'
       result.textContent = october[place] ? '✕ Lost' : '✓ Won'
     }
-    tally.textContent = `This October: ${countLost(october)} of ${october.length} lost. The Jays lost ${DATA.replay.main.lost}.`
+    story.rounds.forEach(({ words, unplayed }, n) => {
+      rounds[n].score.textContent = words
+      unplayed.forEach((place) => results[place].item.classList.add('is-unplayed'))
+    })
+    ending.textContent = story.ending
+    tally.textContent = `This October: ${countLost(october)} of ${october.length} lost from ahead. The Jays lost ${DATA.replay.main.lost}, and the World Series in seven.${story.isShort ? ' Faded games would not have been played, but still count here.' : ''}`
     button.setAttribute('aria-disabled', 'false')
     button.textContent = 'Play another October'
     report('replay', 'played-one')

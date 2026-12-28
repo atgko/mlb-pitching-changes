@@ -225,10 +225,22 @@ def october_part(root: Path) -> dict[str, pl.DataFrame]:
     }
 
 
+def jays_october_results(root: Path) -> pl.DataFrame:
+    """Every Jays postseason game, with its round and whether they won it."""
+    home, away = pl.col("hometeam") == study.JAYS, pl.col("visteam") == study.JAYS
+    games = read_table(root, SEASON, "gameinfo").filter(
+        (pl.col("gametype") != "regular") & (home | away)).sort("date", "number")  # fmt: skip
+    return games.select(
+        pl.col("date").str.to_date("%Y%m%d"), "gid", pl.col("gametype").alias("round"),
+        pl.when(home).then("visteam").otherwise("hometeam").alias("opponent"),
+        (pl.col("wteam") == study.JAYS).cast(int).alias("won"))  # fmt: skip
+
+
 PARTS = {
     "examples": lambda root: {
         "leverage_examples": leverage_examples(winexp.load_table(root))},
     "october": october_part,
+    "results": lambda root: {"jays_october_results": jays_october_results(root)},
     "champions": lambda root: {"champions_jays": champions_measure_jays(root)},
 }  # fmt: skip
 

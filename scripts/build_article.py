@@ -143,6 +143,7 @@ def page_data(data: dict) -> str:
     """Only what the interactives read, safe to sit inside a script tag."""
     needed = {"gap": data["curve"]["gap"], "champions": data["champions"],
               "games": data["october"]["led_games"], "replay": data["october"]["replay"],
+              "series": data["october"]["series"],
               "teams": data["teams"]["teams"]}  # fmt: skip
     return json.dumps(needed, ensure_ascii=False).replace("<", "\\u003c")
 

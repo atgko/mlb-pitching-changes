@@ -197,7 +197,13 @@ legend { margin-bottom: 0.5rem; padding: 0; font-weight: 600; }
 .plot-ends { display: flex; justify-content: space-between; margin: 0 0 0.3rem 8.2rem; font-weight: 600; }
 .plot-axis { color: var(--soft); }
 
-.games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.round { margin-bottom: 1.3rem; }
+.round-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.5rem; }
+.round h4, .round-score { margin: 0; font: 700 1.4rem/1.2 var(--display); }
+.round-score { color: var(--pick); }
+.games .is-unplayed { opacity: 0.6; }
+.play .ending { min-height: 2.4em; margin: 1.2rem 0 0.4rem; }
+.games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .games li { display: flex; flex-direction: column; min-height: 7rem; margin: 0; padding: 0.5rem 0.6rem; border: 3px solid var(--grid); border-radius: 10px 3px 10px 3px; font-size: 0.9rem; line-height: 1.35; }
 .games strong { margin-top: auto; font: 700 1.25rem/1.2 var(--display); }
 .game-odds { color: var(--soft); }

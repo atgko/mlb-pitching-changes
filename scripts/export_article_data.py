@@ -25,6 +25,8 @@ LIMIT = 30  # largest detectable gap allowed before a Jays-specific conclusion, 
 PLACES = {"2025-10-07": "Oct 7, at Yankees", "2025-10-17": "Oct 17, at Mariners",
           "2025-10-27": "Oct 27, at Dodgers", "2025-11-01": "Nov 1, Game 7 vs. Dodgers"}  # fmt: skip
 
+# Retrosheet's name for each round, ours, and the wins it takes
+ROUNDS = {"divisionseries": ("ALDS", 3), "lcs": ("ALCS", 4), "worldseries": ("World Series", 4)}
 
 def study(name: str) -> pl.DataFrame:
     return pl.read_csv(STUDY / f"{name}.csv")
@@ -118,6 +120,22 @@ def october_champions() -> dict:
             "study_jays": row(study("october_led"), who=JAYS)}  # fmt: skip
 
 
+def october_series() -> list[dict]:
+    """The Jays' three rounds in playing order. Games they led point at their place in led_games."""
+    results, led = added("jays_october_results"), added("october_games")
+    place = {gid: n for n, gid in enumerate(led["gid"])}
+    lost = dict(zip(led["gid"], led["lost"], strict=True))
+    if any(game["won"] == lost.get(game["gid"], 1 - game["won"]) for game in results.to_dicts()):
+        raise ValueError("a game's real result does not match october_games.csv")
+    rounds = []
+    for kind, (name, needed) in ROUNDS.items():
+        own = results.filter(pl.col("round") == kind).to_dicts()
+        rounds.append({"name": name, "needed": needed, "opponent": NAMES[own[0]["opponent"]],
+                       "games": [{"won": bool(game["won"]), "led": place.get(game["gid"])}
+                                 for game in own]})  # fmt: skip
+    return rounds
+
+
 def october() -> dict:
     traces, turns = added("win_chance"), added("win_chance_turns")
     games = []
@@ -136,6 +154,7 @@ def october() -> dict:
     keep = ["date", "opponent", "lead", "lost", "chance_lost"]
     return {"led_games": [r | {"opponent": NAMES[r["opponent"]]}
                           for r in added("october_games").select(keep).to_dicts()],
+            "series": october_series(),
             "replay": {r["version"]: r for r in added("october_replay").to_dicts()},
             "losses": games, "led": led, "ahead": study("october_ahead").row(0, named=True),
             "conversion": conversion, "relievers": relievers,

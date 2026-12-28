@@ -85,6 +85,101 @@
    "chance_lost": 0.4639
   }
  ],
+ "series": [
+  {
+   "name": "ALDS",
+   "needed": 3,
+   "opponent": "Yankees",
+   "games": [
+    {
+     "won": true,
+     "led": 0
+    },
+    {
+     "won": true,
+     "led": 1
+    },
+    {
+     "won": false,
+     "led": 2
+    },
+    {
+     "won": true,
+     "led": 3
+    }
+   ]
+  },
+  {
+   "name": "ALCS",
+   "needed": 4,
+   "opponent": "Mariners",
+   "games": [
+    {
+     "won": false,
+     "led": null
+    },
+    {
+     "won": false,
+     "led": null
+    },
+    {
+     "won": true,
+     "led": 4
+    },
+    {
+     "won": true,
+     "led": 5
+    },
+    {
+     "won": false,
+     "led": 6
+    },
+    {
+     "won": true,
+     "led": 7
+    },
+    {
+     "won": true,
+     "led": null
+    }
+   ]
+  },
+  {
+   "name": "World Series",
+   "needed": 4,
+   "opponent": "Dodgers",
+   "games": [
+    {
+     "won": true,
+     "led": null
+    },
+    {
+     "won": false,
+     "led": null
+    },
+    {
+     "won": false,
+     "led": 8
+    },
+    {
+     "won": true,
+     "led": 9
+    },
+    {
+     "won": true,
+     "led": 10
+    },
+    {
+     "won": false,
+     "led": null
+    },
+    {
+     "won": false,
+     "led": 11
+    }
+   ]
+  }
+ ],
  "replay": {
   "main": {
    "version": "main",
