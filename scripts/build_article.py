@@ -25,7 +25,7 @@ SITE = ROOT / "site" / "article"
 SRC = SITE / "src"
 ADDRESS = "https://www.athavan.gg/bullpen"  # the bare domain redirects here
 # Shown in the byline. Set to None and the page says "in progress" and hides from search engines.
-PUBLISHED = "December 28, 2026"
+PUBLISHED = "December 29, 2026"
 PHOTO_PAGE = "https://commons.wikimedia.org/wiki/File:Chad_Green_and_club.png"
 CHARTS = {name.split("-")[1]: name for name in WORDS}
 INTERACTIVES = {"2": "guess-gap", "3": "champions", "4": "replay"}
@@ -147,6 +147,14 @@ def page_data(data: dict) -> str:
     return json.dumps(needed, ensure_ascii=False).replace("<", "\\u003c")
 
 
+def opening_photo() -> str:
+    photo = base64.b64encode(article_charts.PHOTO.read_bytes()).decode()
+    return (f'<figure class="hero-photo"><img src="data:image/jpeg;base64,{photo}" width="1440" '
+            'height="1260" alt="Blue Jays players and their manager gather on the mound for a '
+            'pitching change." /><figcaption>A Blue Jays pitching change, July 2025</figcaption>'
+            "</figure>")  # fmt: skip
+
+
 def page(article: str, data: dict) -> str:
     title, content = body(article, data)
     batters = round(sum(step["batters"] for step in data["curve"]["league"]), -3)
@@ -177,11 +185,16 @@ def page(article: str, data: dict) -> str:
 {style}</style>
 </head>
 <body>
-<header><a href="/">Athavan Elangko</a><a href="/blog">Blog</a></header>
+<header class="bar"><a class="back" href="/blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg>Blog</a><a href="/">Athavan Elangko</a></header>
 <main>
-<article>
+<div class="hero">
+<div class="hero-words">
 <h1>{inline(title)}</h1>
 <p class="byline">By Athavan Elangko, {PUBLISHED or "in progress"}</p>
+</div>
+{opening_photo()}
+</div>
+<article>
 {content}
 </article>
 </main>
@@ -191,7 +204,7 @@ def page(article: str, data: dict) -> str:
 <a href="/">Portfolio</a><a href="https://github.com/atgko">GitHub</a>
 <a href="https://www.linkedin.com/in/athavan-elangko">LinkedIn</a>
 </nav>
-<p class="credit">Link preview photo: <a href="{PHOTO_PAGE}">“Chad Green and club”</a> by Johnmaxmena2, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.</p>
+<p class="credit">Photo: <a href="{PHOTO_PAGE}">“Chad Green and club”</a> by Johnmaxmena2, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.</p>
 </footer>
 <script type="application/json" id="article-data">{page_data(data)}</script>
 <script>

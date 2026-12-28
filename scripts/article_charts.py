@@ -23,7 +23,7 @@ from league_chart import CHROME
 OUT = ROOT / "site" / "article" / "charts"
 WIDE, NARROW = 860, 350
 SHARE = (1200, 630)
-GOLD = "#f5c518"
+YELLOW = "#ffe600"
 # "Chad Green and club" on Wikimedia Commons, cropped to fit. The license asks for credit.
 PHOTO = ROOT / "site" / "article" / "src" / "share-photo.jpg"
 PHOTO_CREDIT = "Photo: Johnmaxmena2, Wikimedia Commons, CC BY 4.0, cropped."
@@ -46,6 +46,10 @@ class Theme:
 
 
 LIGHT = Theme("#ffffff", "#191919", "#595959", "#8c8c8c", "#e1e1e1", "#eef1f4", "#cfd6dd", "#1f6fc9")
+# The article page: white panels and the Blog blue from athavan.gg
+PAGE = Theme("#ffffff", "#15101a", "#4a5268", "#7b849c", "#dde1e8", "#eaecf0", "#cbd0d9", "#2468e0")
+# White on the Blog blue, for the link preview
+BLOG = Theme("#2468e0", "#ffffff", "#ffffff", "#ffffff", "#ffffff", "#0b2350", "#0b2350", "#ffffff")
 DARK = Theme("#101018", "#ececf1", "#b4b4c0", "#8d8d9d", "#30303c", "#242433", "#46465a", "#5aa9ff")
 
 
@@ -322,7 +326,7 @@ DRAW = {"chart-1-leverage-curve": draw_curve, "chart-2-detectable-gap": draw_det
 
 def for_page(name: str, data: dict, width: int) -> str:
     """The bare chart for the article page, which adds the title and caption itself."""
-    art = Drawing(width, DARK)
+    art = Drawing(width, PAGE)
     DRAW[name](data, art)
     return (f'<svg viewBox="0 0 {width} {art.height:.0f}" aria-hidden="true" focusable="false">'
             f'{"".join(art.parts)}</svg>')  # fmt: skip
@@ -352,19 +356,33 @@ def page_image(body: str, width: int, height: int, theme: Theme, alt: str) -> st
             f"{body}</svg>\n")  # fmt: skip
 
 
+def site_fonts() -> str:
+    """The article's own typefaces, packed in so the image never falls back to a system font."""
+    faces = []
+    for family, file in (("Rajdhani", "rajdhani-latin-700-normal"), ("Exo 2", "exo-2-latin-400-normal")):
+        packed = base64.b64encode((PHOTO.parent / "fonts" / f"{file}.woff2").read_bytes()).decode()
+        faces.append(f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,{packed})}}")
+    return f"<style>{''.join(faces)}text{{font-family:'Exo 2'}}.title,.title text{{font-family:Rajdhani}}</style>"
+
+
 def share_image(data: dict) -> str:
-    """The link preview: the title beside a photo of a Jays pitching change."""
+    """The link preview: the top of the article, with its title on blue beside the photo."""
     batters = round(sum(step["batters"] for step in data["curve"]["league"]), -3)
-    art, look = Drawing(SHARE[0], DARK), DARK
+    art = Drawing(SHARE[0], BLOG)
     photo = base64.b64encode(PHOTO.read_bytes()).decode()
-    art.parts.append(f'<image x="480" y="0" width="720" height="{SHARE[1]}" '
-                     f'href="data:image/jpeg;base64,{photo}"/>')  # fmt: skip
-    after = art.paragraph(48, 98, ARTICLE_TITLE, 430, 60, weight=700)
-    art.paragraph(48, after - 22, f"What {batters:,} batters say about relievers under pressure",
-                  400, 24, look.soft)  # fmt: skip
-    art.text(48, 474, "athavan.gg/bullpen", 24, GOLD, 700)
-    art.paragraph(48, 528, f"{PHOTO_CREDIT} {NOTICE}", 385, 12, look.soft)
-    return page_image("".join(art.parts), *SHARE, look, SHARE_ALT)
+    art.parts.append(f'{site_fonts()}<image x="480" y="0" width="720" height="{SHARE[1]}" '
+                     f'href="data:image/jpeg;base64,{photo}"/>'
+                     f'<path d="M0 0H545L489 {SHARE[1]}H0Z" fill="{BLOG.surface}"/>')  # fmt: skip
+    art.parts.append('<g class="title">')
+    for line, words in enumerate(textwrap.wrap(ARTICLE_TITLE, 16)):
+        art.text(44, 104 + line * 70, words, 78, weight=700)
+    art.parts.append("</g>")
+    art.paragraph(44, 372, f"What {batters:,} batters say about relievers under pressure", 420, 25)
+    art.box(44, 436, 262, 50, YELLOW, 6)
+    art.parts.append('<text x="64" y="470" font-size="28" font-weight="700" class="title">'
+                     "athavan.gg/bullpen</text>")  # fmt: skip
+    art.paragraph(44, 526, f"{PHOTO_CREDIT} {NOTICE}", 390, 12.5)
+    return page_image("".join(art.parts), *SHARE, BLOG, SHARE_ALT)
 
 
 def save(name: str, svg: str, width: int, height: int, sharpness: int = 2) -> None:
