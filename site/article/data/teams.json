@@ -1,0 +1,321 @@
+{
+ "teams": [
+  {
+   "team": "LAN",
+   "name": "Dodgers",
+   "rank": 1,
+   "gap": 39.32568,
+   "low": 5.450274799999995,
+   "high": 73.2010852,
+   "batters": 1240,
+   "jays": false
+  },
+  {
+   "team": "SFN",
+   "name": "Giants",
+   "rank": 2,
+   "gap": 33.79734,
+   "low": 2.3619387999999972,
+   "high": 65.23274119999999,
+   "batters": 1219,
+   "jays": false
+  },
+  {
+   "team": "ANA",
+   "name": "Angels",
+   "rank": 3,
+   "gap": 25.82084,
+   "low": -7.117077599999998,
+   "high": 58.758757599999996,
+   "batters": 1284,
+   "jays": false
+  },
+  {
+   "team": "CHA",
+   "name": "White Sox",
+   "rank": 4,
+   "gap": 21.5411,
+   "low": -8.345274,
+   "high": 51.427474000000004,
+   "batters": 1313,
+   "jays": false
+  },
+  {
+   "team": "TEX",
+   "name": "Rangers",
+   "rank": 5,
+   "gap": 17.35151,
+   "low": -14.742000399999998,
+   "high": 49.445020400000004,
+   "batters": 1177,
+   "jays": false
+  },
+  {
+   "team": "PIT",
+   "name": "Pirates",
+   "rank": 6,
+   "gap": 16.76221,
+   "low": -14.827698000000002,
+   "high": 48.352118000000004,
+   "batters": 1304,
+   "jays": false
+  },
+  {
+   "team": "SLN",
+   "name": "Cardinals",
+   "rank": 7,
+   "gap": 12.3005,
+   "low": -17.9523548,
+   "high": 42.553354799999994,
+   "batters": 1384,
+   "jays": false
+  },
+  {
+   "team": "DET",
+   "name": "Tigers",
+   "rank": 8,
+   "gap": 11.50626,
+   "low": -22.316970000000005,
+   "high": 45.32949,
+   "batters": 1139,
+   "jays": false
+  },
+  {
+   "team": "NYN",
+   "name": "Mets",
+   "rank": 9,
+   "gap": 10.64201,
+   "low": -20.6074264,
+   "high": 41.8914464,
+   "batters": 1240,
+   "jays": false
+  },
+  {
+   "team": "WAS",
+   "name": "Nationals",
+   "rank": 10,
+   "gap": 9.54296,
+   "low": -20.584591999999997,
+   "high": 39.670512,
+   "batters": 1295,
+   "jays": false
+  },
+  {
+   "team": "PHI",
+   "name": "Phillies",
+   "rank": 11,
+   "gap": 4.80437,
+   "low": -26.8901824,
+   "high": 36.4989224,
+   "batters": 1169,
+   "jays": false
+  },
+  {
+   "team": "NYA",
+   "name": "Yankees",
+   "rank": 12,
+   "gap": 3.73507,
+   "low": -29.1301316,
+   "high": 36.6002716,
+   "batters": 1231,
+   "jays": false
+  },
+  {
+   "team": "COL",
+   "name": "Rockies",
+   "rank": 13,
+   "gap": 3.40208,
+   "low": -31.7765096,
+   "high": 38.5806696,
+   "batters": 1071,
+   "jays": false
+  },
+  {
+   "team": "CHN",
+   "name": "Cubs",
+   "rank": 14,
+   "gap": 1.18987,
+   "low": -36.636973600000005,
+   "high": 39.0167136,
+   "batters": 1102,
+   "jays": false
+  },
+  {
+   "team": "KCA",
+   "name": "Royals",
+   "rank": 15,
+   "gap": -0.71511,
+   "low": -35.4683208,
+   "high": 34.038100799999995,
+   "batters": 1219,
+   "jays": false
+  },
+  {
+   "team": "TBA",
+   "name": "Rays",
+   "rank": 16,
+   "gap": -1.15765,
+   "low": -35.288894,
+   "high": 32.973594000000006,
+   "batters": 1190,
+   "jays": false
+  },
+  {
+   "team": "HOU",
+   "name": "Astros",
+   "rank": 17,
+   "gap": -3.19183,
+   "low": -36.4397412,
+   "high": 30.056081199999998,
+   "batters": 1207,
+   "jays": false
+  },
+  {
+   "team": "SDN",
+   "name": "Padres",
+   "rank": 18,
+   "gap": -3.24085,
+   "low": -32.9771272,
+   "high": 26.495427199999995,
+   "batters": 1368,
+   "jays": false
+  },
+  {
+   "team": "ARI",
+   "name": "Diamondbacks",
+   "rank": 19,
+   "gap": -7.0001,
+   "low": -41.80870039999999,
+   "high": 27.808500399999996,
+   "batters": 1205,
+   "jays": false
+  },
+  {
+   "team": "BOS",
+   "name": "Red Sox",
+   "rank": 20,
+   "gap": -7.11904,
+   "low": -38.8321928,
+   "high": 24.594112799999998,
+   "batters": 1202,
+   "jays": false
+  },
+  {
+   "team": "MIA",
+   "name": "Marlins",
+   "rank": 21,
+   "gap": -7.90756,
+   "low": -38.2627072,
+   "high": 22.4475872,
+   "batters": 1229,
+   "jays": false
+  },
+  {
+   "team": "ATL",
+   "name": "Braves",
+   "rank": 22,
+   "gap": -8.6002,
+   "low": -42.1430912,
+   "high": 24.9426912,
+   "batters": 1104,
+   "jays": false
+  },
+  {
+   "team": "TOR",
+   "name": "Blue Jays",
+   "rank": 23,
+   "gap": -10.94111,
+   "low": -43.4769,
+   "high": 23.10837,
+   "batters": 1263,
+   "jays": true
+  },
+  {
+   "team": "SEA",
+   "name": "Mariners",
+   "rank": 24,
+   "gap": -11.25972,
+   "low": -42.381285999999996,
+   "high": 19.861846,
+   "batters": 1309,
+   "jays": false
+  },
+  {
+   "team": "MIN",
+   "name": "Twins",
+   "rank": 25,
+   "gap": -18.43271,
+   "low": -51.2267048,
+   "high": 14.3612848,
+   "batters": 1271,
+   "jays": false
+  },
+  {
+   "team": "MIL",
+   "name": "Brewers",
+   "rank": 26,
+   "gap": -22.32666,
+   "low": -56.5464176,
+   "high": 11.8930976,
+   "batters": 1189,
+   "jays": false
+  },
+  {
+   "team": "BAL",
+   "name": "Orioles",
+   "rank": 27,
+   "gap": -23.46814,
+   "low": -53.8466504,
+   "high": 6.9103704000000015,
+   "batters": 1193,
+   "jays": false
+  },
+  {
+   "team": "OAK",
+   "name": "Athletics",
+   "rank": 28,
+   "gap": -27.00151,
+   "low": -62.546384399999994,
+   "high": 8.543364399999998,
+   "batters": 1122,
+   "jays": false
+  },
+  {
+   "team": "CLE",
+   "name": "Guardians",
+   "rank": 29,
+   "gap": -29.03722,
+   "low": -58.8881768,
+   "high": 0.8137367999999974,
+   "batters": 1280,
+   "jays": false
+  },
+  {
+   "team": "CIN",
+   "name": "Reds",
+   "rank": 30,
+   "gap": -30.47478,
+   "low": -63.258426,
+   "high": 2.3088659999999983,
+   "batters": 1236,
+   "jays": false
+  }
+ ],
+ "chance_band": 32.610521242807614,
+ "jays_seasons": {
+  "2025": {
+   "difference": -25.61009,
+   "low": -78.79403,
+   "high": 24.62976
+  },
+  "2026": {
+   "difference": 2.74437,
+   "low": -41.16374,
+   "high": 47.70813
+  }
+ },
+ "outside_band": 2,
+ "chance_share": 0.86779,
+ "repeat_odd_even": 0.06858,
+ "repeat_next_season": -0.05157
+}

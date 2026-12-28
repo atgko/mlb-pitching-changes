@@ -4,6 +4,20 @@ A model of when MLB managers pull their starting pitchers. It reports which team
 
 Status: first results are in. Nine of 30 teams differ from the average manager over 2015 to 2025, and the Blue Jays are average ([results](docs/results-2026.md)). The outcome model missed one of its two pass marks ([Gate 1](docs/gate-1.md)).
 
+## See the data yourself
+
+No setup needed. GitHub shows these CSV files as tables you can search:
+
+| What | Where |
+| --- | --- |
+| Do bullpens get worse in big moments? Every team, 2015 to 2026 | [Study tables](docs/leverage-study/tables), explained in [RESULTS.md](docs/leverage-study/RESULTS.md) |
+| Extra tables behind the article's charts, such as each October game | [Article tables](docs/article/tables) |
+| Which teams pull their starters early or late | [Results](docs/results-2026.md) |
+
+Good places to start: [all 30 teams](docs/leverage-study/tables/teams_2025_2026.csv), [the leverage curve](docs/leverage-study/tables/curve.csv) and [the Blue Jays tests](docs/leverage-study/tables/jays.csv). Gaps are in wOBA points (0.001), and positive means worse in big moments.
+
+The play-by-play data is not in this repo. It is free from [Retrosheet](https://www.retrosheet.org), and the commands below download it and rebuild the results.
+
 ## Setup
 
 Needs [uv](https://docs.astral.sh/uv/). Keep the virtual environment and data outside OneDrive (PowerShell):

@@ -1,0 +1,12 @@
+<section class="play" data-interactive="guess-gap" aria-labelledby="guess-gap-title">
+  <h3 id="guess-gap-title">Guess the gap</h3>
+  <p>How much worse do relievers get in big moments, compared with small ones?</p>
+  <form>
+    <label for="guess-gap-input">Your guess: <output>30</output> points worse</label>
+    <input id="guess-gap-input" type="range" min="0" max="60" step="1" value="30" />
+    <p class="ends" aria-hidden="true"><span>0, no worse</span><span>60</span></p>
+    <button type="submit">Lock in my guess</button>
+  </form>
+  <div class="reveal" aria-live="polite"></div>
+  <noscript><p>This guessing game needs JavaScript. The answer is in the next section.</p></noscript>
+</section>

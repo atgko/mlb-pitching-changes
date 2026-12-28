@@ -1,0 +1,27 @@
+[
+ {
+  "words": "5th inning, 9-1 game",
+  "detail": "nobody on, nobody out",
+  "leverage": 0.11929
+ },
+ {
+  "words": "9th inning, three-run lead",
+  "detail": "nobody on, nobody out",
+  "leverage": 0.76628
+ },
+ {
+  "words": "4th inning, tie game",
+  "detail": "nobody on, nobody out",
+  "leverage": 1.07302
+ },
+ {
+  "words": "7th inning, tie game",
+  "detail": "nobody on, nobody out",
+  "leverage": 1.52625
+ },
+ {
+  "words": "9th inning, tie game, bases loaded",
+  "detail": "bottom half, two out",
+  "leverage": 6.37616
+ }
+]

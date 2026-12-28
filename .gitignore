@@ -1,5 +1,6 @@
 # Data (cached Statcast / Retrosheet pulls are not published)
 data/
+!site/article/data/
 
 # Python
 .venv/

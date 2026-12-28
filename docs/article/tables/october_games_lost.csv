@@ -1,0 +1,4 @@
+group,teams,led,lost,expected,ratio,chance_low,chance_high,p_value
+"Blue Jays, 2025",1,12,4,3.44427,1.16135,1.00000,6.00000,0.95240
+Champions,11,99,9,15.46720,0.58188,9.00000,22.00000,0.05496
+Other playoff teams,78,281,65,59.22953,1.09743,48.00000,71.00000,0.38182

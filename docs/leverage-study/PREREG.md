@@ -102,5 +102,7 @@ These three were written before the run but committed together with the results 
 5. **Extra count, exploratory:** how many postseason teams had four or more losses from ahead.
 6. **Game 7 win chances are not published.** Part C was run and reviewed, then left out of the write-up on 2026-12-24 at Athavan's request, because it retells the game without changing the finding. The code still produces it.
 7. **The October chart shows wins against expected wins,** not the share of losses that began with a lead. Chosen after seeing both. The share depends on how often a team led, so it is the weaker comparison. Both numbers are reported.
+8. **Win chances for the four October losses are published,** including Game 7. This reverses item 6, at Athavan's request on 2026-12-28, for the article's chart of the four losses. They describe the games and support no finding about the bullpen.
+9. **Numbers added for the article, exploratory:** each October game's chance of being lost, games lost from ahead by champions and other playoff teams, and the 2025 Jays on the champions' measure (-11, range -52 to +34). Games lost from ahead also got p-values (champions 0.055, other playoff teams 0.38, Jays 0.95). They are not findings and are not part of the ten corrected comparisons.
 
 The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
