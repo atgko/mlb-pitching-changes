@@ -323,7 +323,7 @@
       unplayed.forEach((place) => results[place].item.classList.add('is-unplayed'))
     })
     ending.textContent = story.ending
-    tally.textContent = `This October: ${countLost(october)} of ${october.length} lost from ahead. The Jays lost ${DATA.replay.main.lost}, and the World Series in seven.${story.isShort ? ' Faded games would not have been played, but still count here.' : ''}`
+    tally.textContent = `This October: ${countLost(october)} of ${october.length} lost from ahead. In real life, the Jays lost ${DATA.replay.main.lost}, and the World Series in seven.${story.isShort ? ' Faded games would not have been played, but still count here.' : ''}`
     button.setAttribute('aria-disabled', 'false')
     button.textContent = 'Play another October'
     report('replay', 'played-one')

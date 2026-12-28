@@ -341,7 +341,8 @@ footer a:hover { color: var(--pick); }
   <form class="next-part">
     <h3>Now guess the odds</h3>
     <label for="replay-input">
-      In how many Octobers out of 10 would a team in this spot lose four or more?
+      In how many Octobers out of 10 would a team in this spot lose four or more of these 12
+      games?
       <span class="your-guess">Your guess: <output>0</output></span>
     </label>
     <input id="replay-input" type="range" min="0" max="10" step="1" value="0" />
@@ -705,7 +706,7 @@ footer a:hover { color: var(--pick); }
       unplayed.forEach((place) => results[place].item.classList.add('is-unplayed'))
     })
     ending.textContent = story.ending
-    tally.textContent = `This October: ${countLost(october)} of ${october.length} lost from ahead. The Jays lost ${DATA.replay.main.lost}, and the World Series in seven.${story.isShort ? ' Faded games would not have been played, but still count here.' : ''}`
+    tally.textContent = `This October: ${countLost(october)} of ${october.length} lost from ahead. In real life, the Jays lost ${DATA.replay.main.lost}, and the World Series in seven.${story.isShort ? ' Faded games would not have been played, but still count here.' : ''}`
     button.setAttribute('aria-disabled', 'false')
     button.textContent = 'Play another October'
     report('replay', 'played-one')
