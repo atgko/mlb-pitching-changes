@@ -31,6 +31,8 @@ def league_checks(data: dict) -> list[Check]:
     largest = max(abs(step["miss"]) for step in steps)
     return [
         ("Batters faced", f"about {batters:,} batters faced", "curve"),
+        ("Average against relievers", (f"relievers in this study is about "
+         f"{curve['average']:.3f}".replace("0.", ".")), "relief_average"),
         ("Big moment cutoff", f"at least {curve['big_from']} times the average", "PREREG"),
         ("Small moment cutoff", f"under {curve['small_below']}", "PREREG"),
         ("League gap", (f"league gap was {whole(gap['value'])} point, with a 95% range of "

@@ -59,7 +59,7 @@ def curve() -> dict:
     # Big and small moments hold different batters, so their errors combine as independent.
     margin = sqrt(high["margin"] ** 2 + low["margin"] ** 2)
     return {"small_below": LOW_BELOW, "big_from": HIGH_FROM, "league": spans["2015 to 2025"],
-            "check_2026": spans["2026"],
+            "check_2026": spans["2026"], "average": added("relief_average")["average"][0],
             "gap": {"value": gap, "low": gap - margin, "high": gap + margin,
                     "single": WOBA["single"] * 1000}}  # fmt: skip
 

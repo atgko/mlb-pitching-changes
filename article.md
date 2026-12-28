@@ -14,7 +14,7 @@ Baseball calls it leverage: how much the next batter can swing the team's chance
 
 Because every team blows leads. League-wide, a reliever protecting a lead loses it on about 2.8% of the batters he faces. And managers choose their relievers for big moments, so the two groups of pitchers are not the same.
 
-So I used a forecast: for each of about 715,000 batters faced by relievers from 2015 to 2025, I estimated the expected result for that hitter against that pitcher, using their ratings, whether they were a lefty or a righty, the park they played in, and how the league was pitching that day. The result is measured in wOBA (weighted on-base average), which credits each outcome by what it is worth: a homer more than a single, a walk less. The league average is about .320, and I count differences in points, where one point is 0.001.
+So I used a forecast: for each of about 715,000 batters faced by relievers from 2015 to 2025, I estimated the expected result for that hitter against that pitcher, using their ratings, whether they were a lefty or a righty, the park they played in, and how the league was pitching that day. The result is measured in wOBA (weighted on-base average), which credits each outcome by what it is worth: a homer more than a single, a walk less. The average against relievers in this study is about .305, and I count differences in points, where one point is 0.001.
 
 Then I asked one question: do relievers miss their forecast by more in big moments than in small ones? A positive gap means they were worse when it mattered.
 
