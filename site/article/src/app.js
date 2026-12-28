@@ -249,13 +249,17 @@
     const list = make('ol', 'games')
     const top = make('div', 'round-top')
     top.append(title, score)
-    row.append(top, list)
+    const flip = make('p', 'flip', '')
+    row.append(top, list, flip)
     root.append(row)
-    return { series, score, list }
+    return { series, score, list, flip }
   }
 
-  /** One round in order, stopping once a team has the wins it needs. */
-  function playRound({ name, opponent, needed, games }, october) {
+  /**
+   * One round in order, stopping once a team has the wins it needs. A replay can tie the ALDS 2-2,
+   * but the real one had no Game 5, so the model has no chance for it: a coin flip decides.
+   */
+  function playRound({ name, opponent, needed, games }, october, isHeads) {
     let [won, lost] = [0, 0]
     const unplayed = []
     for (const { led, won: reallyWon } of games) {
@@ -264,25 +268,27 @@
       } else if (led === null ? reallyWon : !october[led]) won += 1
       else lost += 1
     }
-    return { name, opponent, won, lost, unplayed, isWon: won === needed, isLost: lost === needed }
+    const isFlipped = Math.max(won, lost) < needed
+    if (isFlipped && isHeads) won += 1
+    else if (isFlipped) lost += 1
+    return { name, opponent, won, lost, unplayed, isFlipped, isWon: won === needed }
   }
 
-  /** How far the Jays get. Only the led games can change; the real ALDS had no Game 5 to replay. */
-  function playRounds(october) {
+  /** How far the Jays get. Only the games they led can change. */
+  function playRounds(october, isHeads) {
     const rounds = []
     let ending = ''
     for (const series of DATA.series) {
-      const round = playRound(series, october)
+      const round = playRound(series, october, isHeads)
       if (ending) {
         const all = series.games.map(({ led }) => led).filter((led) => led !== null)
         rounds.push({ words: 'Not reached', unplayed: all })
         continue
       }
       const score = `${Math.max(round.won, round.lost)}-${Math.min(round.won, round.lost)}`
-      const result = round.isWon ? 'Won' : round.isLost ? 'Lost' : 'Tied'
-      rounds.push({ words: `${result} ${score}`, unplayed: round.unplayed })
-      if (round.isLost) ending = `The ${round.opponent} knock the Jays out in the ${round.name}.`
-      else if (!round.isWon) ending = `The ${round.name} is tied ${score}. The real one never had a deciding Game 5, so this replay stops here.`
+      const flip = round.isFlipped ? `Game 5, by coin flip: ${round.isWon ? '✓ Won' : '✕ Lost'}. The real series ended in four, so the model has no chance for it.` : ''
+      rounds.push({ words: `${round.isWon ? 'Won' : 'Lost'} ${score}`, unplayed: round.unplayed, flip })
+      if (!round.isWon) ending = `The ${round.opponent} knock the Jays out in the ${round.name}.`
     }
     if (rounds.at(-1).words.startsWith('Lost')) ending = `The Jays lose the World Series ${rounds.at(-1).words.slice(5)}.`
     return {
@@ -297,10 +303,10 @@
     const october = playOctober()
     button.setAttribute('aria-disabled', 'true')
     const ending = root.querySelector('.ending')
-    const story = playRounds(october)
+    const story = playRounds(october, Math.random() < 0.5)
     tally.textContent = ''
     ending.textContent = ''
-    for (const { score } of rounds) score.textContent = ''
+    for (const { score, flip } of rounds) score.textContent = flip.textContent = ''
     for (const { item, result } of results) {
       delete item.dataset.result
       item.classList.remove('is-unplayed')
@@ -311,8 +317,9 @@
       item.dataset.result = october[place] ? 'lost' : 'won'
       result.textContent = october[place] ? '✕ Lost' : '✓ Won'
     }
-    story.rounds.forEach(({ words, unplayed }, n) => {
+    story.rounds.forEach(({ words, unplayed, flip = '' }, n) => {
       rounds[n].score.textContent = words
+      rounds[n].flip.textContent = flip
       unplayed.forEach((place) => results[place].item.classList.add('is-unplayed'))
     })
     ending.textContent = story.ending
