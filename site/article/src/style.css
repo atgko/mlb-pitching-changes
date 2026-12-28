@@ -197,6 +197,9 @@ legend { margin-bottom: 0.5rem; padding: 0; font-weight: 600; }
 .plot-ends { display: flex; justify-content: space-between; margin: 0 0 0.3rem 8.2rem; font-weight: 600; }
 .plot-axis { color: var(--soft); }
 
+.play .next-part { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2.2rem, 4vw, 3rem); border-top: 4px solid var(--blue); }
+.next-part label { display: block; margin-top: 0.6rem; }
+.your-guess { display: block; margin-top: 1rem; }
 .round { margin-bottom: 1.3rem; }
 .round-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.5rem; }
 .round h4, .round-score { margin: 0; font: 700 1.4rem/1.2 var(--display); }

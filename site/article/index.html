@@ -219,6 +219,9 @@ legend { margin-bottom: 0.5rem; padding: 0; font-weight: 600; }
 .plot-ends { display: flex; justify-content: space-between; margin: 0 0 0.3rem 8.2rem; font-weight: 600; }
 .plot-axis { color: var(--soft); }
 
+.play .next-part { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2.2rem, 4vw, 3rem); border-top: 4px solid var(--blue); }
+.next-part label { display: block; margin-top: 0.6rem; }
+.your-guess { display: block; margin-top: 1rem; }
 .round { margin-bottom: 1.3rem; }
 .round-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.5rem; }
 .round h4, .round-score { margin: 0; font: 700 1.4rem/1.2 var(--display); }
@@ -335,10 +338,11 @@ footer a:hover { color: var(--pick); }
     <p class="ending answer"></p>
     <p class="tally"></p>
   </div>
-  <form>
+  <form class="next-part">
+    <h3>Now guess the odds</h3>
     <label for="replay-input">
       In how many Octobers out of 10 would a team in this spot lose four or more?
-      Your guess: <output>0</output>
+      <span class="your-guess">Your guess: <output>0</output></span>
     </label>
     <input id="replay-input" type="range" min="0" max="10" step="1" value="0" />
     <p class="ends" aria-hidden="true"><span>0, never</span><span>10, always</span></p>

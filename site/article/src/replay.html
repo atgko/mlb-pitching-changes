@@ -11,10 +11,11 @@
     <p class="ending answer"></p>
     <p class="tally"></p>
   </div>
-  <form>
+  <form class="next-part">
+    <h3>Now guess the odds</h3>
     <label for="replay-input">
       In how many Octobers out of 10 would a team in this spot lose four or more?
-      Your guess: <output>0</output>
+      <span class="your-guess">Your guess: <output>0</output></span>
     </label>
     <input id="replay-input" type="range" min="0" max="10" step="1" value="0" />
     <p class="ends" aria-hidden="true"><span>0, never</span><span>10, always</span></p>
