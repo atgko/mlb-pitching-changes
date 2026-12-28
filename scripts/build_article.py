@@ -24,7 +24,8 @@ from verify_article_numbers import ARTICLE
 SITE = ROOT / "site" / "article"
 SRC = SITE / "src"
 ADDRESS = "https://athavan.gg/bullpen"
-PUBLISHED = None  # e.g. "January 2027". Until set, the page says "in progress" and hides from search
+# Shown in the byline. Set to None and the page says "in progress" and hides from search engines.
+PUBLISHED = "December 28, 2026"
 CHARTS = {name.split("-")[1]: name for name in WORDS}
 INTERACTIVES = {"2": "guess-gap", "3": "champions", "4": "replay"}
 # Chart 5 has no marker in the article, so it follows the paragraph that starts this way.

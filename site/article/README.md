@@ -34,7 +34,7 @@ uv run python scripts/article_tables.py october    # one part: examples, october
 ## Put it on athavan.gg
 
 1. Fill in the repo link in `article.md`.
-2. Set `PUBLISHED` in `scripts/build_article.py`, for example `"January 2027"`. Until then the page says "in progress" and asks search engines to skip it.
+2. Set `PUBLISHED` in `scripts/build_article.py`, for example `"December 28, 2026"`. With `None`, the page says "in progress" and asks search engines to skip it.
 3. Rebuild.
 4. Copy `index.html` and `charts/` to `public/bullpen/` in the site repo.
 5. In the site's `vercel.json`, add this line above the catch-all rewrite:
