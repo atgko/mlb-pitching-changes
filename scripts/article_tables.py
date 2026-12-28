@@ -236,11 +236,21 @@ def jays_october_results(root: Path) -> pl.DataFrame:
         (pl.col("wteam") == study.JAYS).cast(int).alias("won"))  # fmt: skip
 
 
+def relief_average(root: Path) -> pl.DataFrame:
+    """Average wOBA over the batters behind the 2015 to 2025 leverage curve."""
+    rows = leverage.load_rows(root).filter(
+        pl.col("gametype") == "regular", ~pl.col("starter_role"), pl.col("season") <= SEASON)
+    curve = study_table("curve").filter(pl.col("span") == "2015 to 2025")
+    check("batters behind the curve", rows.height, curve["batters"].sum())
+    return rows.select(pl.len().alias("batters"), pl.col("woba").mean().alias("average"))
+
+
 PARTS = {
     "examples": lambda root: {
         "leverage_examples": leverage_examples(winexp.load_table(root))},
     "october": october_part,
     "results": lambda root: {"jays_october_results": jays_october_results(root)},
+    "average": lambda root: {"relief_average": relief_average(root)},
     "champions": lambda root: {"champions_jays": champions_measure_jays(root)},
 }  # fmt: skip
 

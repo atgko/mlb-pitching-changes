@@ -48,10 +48,13 @@
     return button.getAttribute('aria-disabled') === 'true'
   }
 
-  function showValue(form) {
+  function showValue(form, onChange = () => {}) {
     const input = form.querySelector('input[type="range"]')
     const output = form.querySelector('output')
-    const update = () => (output.textContent = input.value)
+    const update = () => {
+      output.textContent = input.value
+      onChange(input)
+    }
     input.addEventListener('input', update)
     update() // browsers can restore an old value after a reload
     return input
@@ -86,10 +89,20 @@
 
   const between = (low, high) => (value) => ((value - low) / (high - low)) * 100
 
+  /** A guess in baseball terms: how often that gap adds up to one more single. */
+  function inSingles(guess) {
+    if (guess === 0) return 'That means big moments make no difference.'
+    return `That is like giving up one extra single every ${Math.round(DATA.gap.single / guess)} batters.`
+  }
+
   function guessGap(root) {
     const form = root.querySelector('form')
     const button = form.querySelector('button')
-    const input = showValue(form)
+    const meaning = form.querySelector('.meaning')
+    const input = showValue(form, (slider) => {
+      meaning.textContent = inSingles(Number(slider.value))
+      slider.setAttribute('aria-valuetext', `${slider.value} points worse. ${meaning.textContent}`)
+    })
     form.addEventListener('submit', (event) => {
       event.preventDefault()
       if (isLocked(button)) return
