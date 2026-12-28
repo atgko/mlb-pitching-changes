@@ -1,0 +1,154 @@
+{
+ "groups": [
+  {
+   "group": "Blue Jays, 2025",
+   "teams": 1,
+   "led": 12,
+   "lost": 4,
+   "expected": 3.44427,
+   "ratio": 1.16135,
+   "chance_low": 1.0,
+   "chance_high": 6.0,
+   "p_value": 0.9524
+  },
+  {
+   "group": "Champions",
+   "teams": 11,
+   "led": 99,
+   "lost": 9,
+   "expected": 15.4672,
+   "ratio": 0.58188,
+   "chance_low": 9.0,
+   "chance_high": 22.0,
+   "p_value": 0.05496
+  },
+  {
+   "group": "Other playoff teams",
+   "teams": 78,
+   "led": 281,
+   "lost": 65,
+   "expected": 59.22953,
+   "ratio": 1.09743,
+   "chance_low": 48.0,
+   "chance_high": 71.0,
+   "p_value": 0.38182
+  }
+ ],
+ "champions": [
+  {
+   "season": 2015,
+   "team": "KCA",
+   "led": 4,
+   "lost": 0,
+   "expected": 0.52094,
+   "name": "Royals"
+  },
+  {
+   "season": 2016,
+   "team": "CHN",
+   "led": 11,
+   "lost": 1,
+   "expected": 1.60253,
+   "name": "Cubs"
+  },
+  {
+   "season": 2017,
+   "team": "HOU",
+   "led": 11,
+   "lost": 3,
+   "expected": 1.38852,
+   "name": "Astros"
+  },
+  {
+   "season": 2018,
+   "team": "BOS",
+   "led": 9,
+   "lost": 0,
+   "expected": 1.84352,
+   "name": "Red Sox"
+  },
+  {
+   "season": 2019,
+   "team": "WAS",
+   "led": 10,
+   "lost": 1,
+   "expected": 0.96887,
+   "name": "Nationals"
+  },
+  {
+   "season": 2020,
+   "team": "LAN",
+   "led": 10,
+   "lost": 1,
+   "expected": 1.60898,
+   "name": "Dodgers"
+  },
+  {
+   "season": 2021,
+   "team": "ATL",
+   "led": 9,
+   "lost": 2,
+   "expected": 1.83708,
+   "name": "Braves"
+  },
+  {
+   "season": 2022,
+   "team": "HOU",
+   "led": 7,
+   "lost": 0,
+   "expected": 0.81659,
+   "name": "Astros"
+  },
+  {
+   "season": 2023,
+   "team": "TEX",
+   "led": 12,
+   "lost": 0,
+   "expected": 1.88568,
+   "name": "Rangers"
+  },
+  {
+   "season": 2024,
+   "team": "LAN",
+   "led": 9,
+   "lost": 1,
+   "expected": 2.493,
+   "name": "Dodgers"
+  },
+  {
+   "season": 2025,
+   "team": "LAN",
+   "led": 7,
+   "lost": 0,
+   "expected": 0.50152,
+   "name": "Dodgers"
+  }
+ ],
+ "study_rows": [
+  {
+   "champion": false,
+   "lost": 116,
+   "lost_expected": 107.87759,
+   "won": 224,
+   "won_expected": 230.3262,
+   "leads": 293,
+   "teams": 86
+  },
+  {
+   "champion": true,
+   "lost": 19,
+   "lost_expected": 28.70845,
+   "won": 90,
+   "won_expected": 83.5328,
+   "leads": 99,
+   "teams": 11
+  }
+ ],
+ "study_jays": {
+  "who": "TOR",
+  "games": 18,
+  "led": 12,
+  "led_and_lost": 4,
+  "losses": 8
+ }
+}

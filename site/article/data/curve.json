@@ -1,0 +1,125 @@
+{
+ "small_below": 0.85,
+ "big_from": 1.5,
+ "league": [
+  {
+   "from": 0.0,
+   "to": 0.25,
+   "batters": 228334,
+   "miss": 2.67992,
+   "margin": 2.07706,
+   "average_leverage": 0.08594
+  },
+  {
+   "from": 0.25,
+   "to": 0.5,
+   "batters": 90858,
+   "miss": 1.01689,
+   "margin": 3.22357,
+   "average_leverage": 0.3691
+  },
+  {
+   "from": 0.5,
+   "to": 0.85,
+   "batters": 96694,
+   "miss": -2.71953,
+   "margin": 3.0637,
+   "average_leverage": 0.65265
+  },
+  {
+   "from": 0.85,
+   "to": 1.5,
+   "batters": 117379,
+   "miss": -3.26636,
+   "margin": 2.80354,
+   "average_leverage": 1.16294
+  },
+  {
+   "from": 1.5,
+   "to": 2.0,
+   "batters": 60662,
+   "miss": -3.88845,
+   "margin": 3.88198,
+   "average_leverage": 1.74979
+  },
+  {
+   "from": 2.0,
+   "to": 3.0,
+   "batters": 64964,
+   "miss": 2.60348,
+   "margin": 3.72611,
+   "average_leverage": 2.43857
+  },
+  {
+   "from": 3.0,
+   "to": null,
+   "batters": 56166,
+   "miss": 2.7282,
+   "margin": 4.01761,
+   "average_leverage": 4.13782
+  }
+ ],
+ "check_2026": [
+  {
+   "from": 0.0,
+   "to": 0.25,
+   "batters": 22279,
+   "miss": -1.49007,
+   "margin": 6.53817,
+   "average_leverage": 0.08877
+  },
+  {
+   "from": 0.25,
+   "to": 0.5,
+   "batters": 9495,
+   "miss": -5.3512,
+   "margin": 10.016,
+   "average_leverage": 0.36978
+  },
+  {
+   "from": 0.5,
+   "to": 0.85,
+   "batters": 10111,
+   "miss": -0.6186,
+   "margin": 9.66835,
+   "average_leverage": 0.65454
+  },
+  {
+   "from": 0.85,
+   "to": 1.5,
+   "batters": 12648,
+   "miss": -6.30846,
+   "margin": 8.40982,
+   "average_leverage": 1.15908
+  },
+  {
+   "from": 1.5,
+   "to": 2.0,
+   "batters": 6255,
+   "miss": -4.82073,
+   "margin": 11.93797,
+   "average_leverage": 1.74127
+  },
+  {
+   "from": 2.0,
+   "to": 3.0,
+   "batters": 6346,
+   "miss": -8.71006,
+   "margin": 12.03961,
+   "average_leverage": 2.4405
+  },
+  {
+   "from": 3.0,
+   "to": null,
+   "batters": 5842,
+   "miss": 6.27958,
+   "margin": 12.15149,
+   "average_leverage": 4.15892
+  }
+ ],
+ "gap": {
+  "value": -0.5854900000000001,
+  "low": -3.3126252126361466,
+  "high": 2.1416452126361465
+ }
+}

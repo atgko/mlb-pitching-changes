@@ -1,0 +1,79 @@
+{
+ "champions": [
+  {
+   "season": 2015,
+   "name": "Royals",
+   "difference": -38.214304444444444,
+   "better": true
+  },
+  {
+   "season": 2016,
+   "name": "Cubs",
+   "difference": -8.499136666666665,
+   "better": true
+  },
+  {
+   "season": 2017,
+   "name": "Astros",
+   "difference": 21.43549888888889,
+   "better": false
+  },
+  {
+   "season": 2018,
+   "name": "Red Sox",
+   "difference": 0.8961666666666682,
+   "better": false
+  },
+  {
+   "season": 2019,
+   "name": "Nationals",
+   "difference": 89.92289777777778,
+   "better": false
+  },
+  {
+   "season": 2020,
+   "name": "Dodgers",
+   "difference": 9.890956666666666,
+   "better": false
+  },
+  {
+   "season": 2021,
+   "name": "Braves",
+   "difference": 32.38190222222222,
+   "better": false
+  },
+  {
+   "season": 2022,
+   "name": "Astros",
+   "difference": -31.39760181818182,
+   "better": true
+  },
+  {
+   "season": 2023,
+   "name": "Rangers",
+   "difference": 32.00563909090909,
+   "better": false
+  },
+  {
+   "season": 2024,
+   "name": "Dodgers",
+   "difference": 1.1769272727272757,
+   "better": false
+  },
+  {
+   "season": 2025,
+   "name": "Dodgers",
+   "difference": 35.837416363636365,
+   "better": false
+  }
+ ],
+ "better": 3,
+ "average": 13.22149,
+ "chance_low": -14.66392,
+ "chance_high": 15.23268,
+ "jays_2025": {
+  "difference": -10.70859,
+  "low": -52.28525,
+  "high": 33.91145
+ }
+}
