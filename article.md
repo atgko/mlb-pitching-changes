@@ -59,7 +59,7 @@ Relievers did lose 6 leads against 2.3 expected. Alone, that looks unusual (p-va
 
 - **That nothing was wrong with the Jays.** A modest problem could hide below 49 points.
 - **Whether the October bullpen was good or bad.** It was 18 games.
-- **Anything about one pitcher.** Hoffman's three blown saves and Little's 3.2 innings are too few batters to tell skill from luck.
+- **Anything about one pitcher.** The sample size is too small. Hoffman's three blown saves and Little's 3.2 innings are too few batters to tell skill from luck.
 - **Why a manager made a call.** The data shows when a pitcher came out, not why.
 
 ## So did the bullpen choke?
