@@ -1,10 +1,8 @@
 # Did the Blue Jays bullpen choke when it mattered?
 
-It felt that way. In Game 7, Jeff Hoffman was two outs from Toronto's first World Series title since 1993 when Rojas tied it with a homer. A round earlier, Brendon Little faced three batters in the 8th inning of ALCS Game 5: a tying homer, then two walks that both scored. In April, Hoffman [lost the closer job](https://www.mlb.com/news/blue-jays-remove-jeff-hoffman-as-closer) after three blown saves, and Little opened 2026 with a 24.55 ERA over five outings and was [sent to Triple-A](https://www.mlb.com/news/brendon-little-optioned-to-triple-a-by-blue-jays).
+It felt that way. In Game 7, Jeff Hoffman was two outs from Toronto's first World Series title since 1993 when Miguel Rojas tied it with a homer. A round earlier, Brendon Little faced three batters in the 8th inning of ALCS Game 5: a tying homer, then two walks that both scored. In April, Hoffman [lost the closer job](https://www.mlb.com/news/blue-jays-remove-jeff-hoffman-as-closer) after three blown saves, and Little opened 2026 with a 24.55 ERA over five outings and was [sent to Triple-A](https://www.mlb.com/news/brendon-little-optioned-to-triple-a-by-blue-jays).
 
 Yet the 2026 bullpen ranked 7th in the league in ERA. The bigger problem that year was the bats: the Jays went from 4th in runs per game to 30th. So why do the bullpen collapses stick? Is this a bullpen that wilts under pressure, or a good one with a few very visible bad stretches?
-
-I'm a Jays fan, so I wanted a real answer. I wrote my rules down before looking at any results.
 
 ## What counts as a big moment?
 
